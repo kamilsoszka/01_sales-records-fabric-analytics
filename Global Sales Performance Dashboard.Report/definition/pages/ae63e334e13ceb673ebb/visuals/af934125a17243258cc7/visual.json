@@ -4,35 +4,56 @@
   "position": {
     "x": 386.4,
     "y": 12,
-    "z": 0,
+    "z": 5000,
     "height": 112,
     "width": 210.4,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
-        "Data": {
+        "Values": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures"
+                      "Entity": "product"
                     }
                   },
-                  "Property": "Total Profit"
+                  "Property": "item_type"
                 }
               },
-              "queryRef": "_Measures.Total Profit",
-              "nativeQueryRef": "Profit",
-              "displayName": "Profit"
+              "queryRef": "product.item_type",
+              "nativeQueryRef": "Item type",
+              "active": true,
+              "displayName": "Item type"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -214,23 +235,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "measureFilter",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Profit"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

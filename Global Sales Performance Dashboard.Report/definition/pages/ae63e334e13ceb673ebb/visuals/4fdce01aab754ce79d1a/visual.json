@@ -2,18 +2,52 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4fdce01aab754ce79d1a",
   "position": {
-    "x": 12,
-    "y": 136,
-    "z": 1,
-    "height": 314,
-    "width": 832,
-    "tabOrder": 6
+    "x": 12.676317870774733,
+    "y": 136.27041711082839,
+    "z": 0,
+    "height": 570,
+    "width": 1250,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Category": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric Selection"
+                    }
+                  },
+                  "Property": "Metric Selection"
+                }
+              },
+              "queryRef": "Metric Selection.Metric Selection",
+              "nativeQueryRef": "Metric Selection",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Time Comparison"
+                    }
+                  },
+                  "Property": "Time Comparison"
+                }
+              },
+              "queryRef": "Time Comparison.Time Comparison",
+              "nativeQueryRef": "Time Comparison",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
           "projections": [
             {
               "field": {
@@ -23,17 +57,17 @@
                       "Entity": "date"
                     }
                   },
-                  "Property": "month_start_date"
+                  "Property": "year"
                 }
               },
-              "queryRef": "date.month_start_date",
-              "nativeQueryRef": "Month",
+              "queryRef": "date.year",
+              "nativeQueryRef": " ",
               "active": true,
-              "displayName": "Month"
+              "displayName": " "
             }
           ]
         },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -47,33 +81,124 @@
                 }
               },
               "queryRef": "_Measures.Total Revenue",
-              "nativeQueryRef": "Actual Revenue",
-              "displayName": "Actual Revenue"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Budget Revenue"
-                }
-              },
-              "queryRef": "_Measures.Budget Revenue",
-              "nativeQueryRef": "Budget Revenue",
-              "displayName": "Budget Revenue"
+              "nativeQueryRef": "Total Revenue",
+              "format": "#,,#"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "date.year"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "date"
+                    }
+                  },
+                  "Property": "year"
+                }
+              }
+            ],
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "2010L"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      },
+      {
+        "roles": [
+          "Columns"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Metric Selection.Metric Selection"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Time Comparison.Time Comparison"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
     "objects": {
-      "legend": [
+      "columnHeaders": [
         {
           "properties": {
-            "show": {
+            "titleAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -83,23 +208,37 @@
           }
         }
       ],
-      "categoryAxis": [
+      "values": [
         {
           "properties": {
-            "axisType": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scalar'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "11D"
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Total Revenue"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "_Measures.Total Revenue"
           }
         }
       ]
@@ -118,7 +257,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -301,48 +440,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "actualFilter",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Revenue"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "budgetFilter",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Budget Revenue"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "monthFilter",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "date"
-              }
-            },
-            "Property": "month_start_date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "excludeIncompleteSeptember2020",
         "field": {
           "Column": {
@@ -355,40 +452,7 @@
           }
         },
         "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "date",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 3,
-                  "Left": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "d"
-                        }
-                      },
-                      "Property": "month_start_date"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "datetime'2020-09-01T00:00:00'"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
+        "howCreated": "User"
       }
     ]
   }

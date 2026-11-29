@@ -22,4 +22,5 @@ ref table sales
 ref table saleschannel
 ref table _Measures
 ref table 'Time Comparison'
+ref table 'Metric Selection'
 

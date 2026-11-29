@@ -1,4 +1,5 @@
 table 'Time Comparison'
+	lineageTag: 1217eb9d-4929-4d50-a151-c5ded109d07c
 
 	calculationGroup
 		precedence: 10
@@ -7,31 +8,153 @@ table 'Time Comparison'
 
 			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
 
-		calculationItem 'Previous Year' = IF(ISSELECTEDMEASURE([Profit Margin %], [Revenue Budget Attainment %], [Profit Budget Attainment %], [Revenue Variance %], [Profit Variance %]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('date'[full_date])))
+		calculationItem 'Previous Month' =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATEADD(
+						'date'[full_date],
+						-1,
+						MONTH
+					)
+				)
 
 			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
 
-		calculationItem YoY = IF(ISSELECTEDMEASURE([Profit Margin %], [Revenue Budget Attainment %], [Profit Budget Attainment %], [Revenue Variance %], [Profit Variance %]), SELECTEDMEASURE(), SELECTEDMEASURE() - CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('date'[full_date])))
+		calculationItem 'Previous Quarter' =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATEADD(
+						'date'[full_date],
+						-1,
+						QUARTER
+					)
+				)
 
 			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
 
-		calculationItem 'YoY %' = IF(ISSELECTEDMEASURE([Profit Margin %], [Revenue Budget Attainment %], [Profit Budget Attainment %], [Revenue Variance %], [Profit Variance %]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE() - CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('date'[full_date])), CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('date'[full_date]))))
+		calculationItem 'Previous Year' =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					SAMEPERIODLASTYEAR(
+						'date'[full_date]
+					)
+				)
 
-			formatStringDefinition = IF(ISSELECTEDMEASURE([Profit Margin %], [Revenue Budget Attainment %], [Profit Budget Attainment %], [Revenue Variance %], [Profit Variance %]), SELECTEDMEASUREFORMATSTRING(), "0.00%;-0.00%;0.00%")
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
 
-		calculationItem YTD = IF(ISSELECTEDMEASURE([Profit Margin %], [Revenue Budget Attainment %], [Profit Budget Attainment %], [Revenue Variance %], [Profit Variance %]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATESYTD('date'[full_date])))
+		calculationItem MTD =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATESMTD(
+						'date'[full_date]
+					)
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem QTD =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATESQTD(
+						'date'[full_date]
+					)
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem YTD =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATESYTD(
+						'date'[full_date]
+					)
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem 'Previous Year YTD' =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATESYTD(
+						DATEADD(
+							'date'[full_date],
+							-1,
+							YEAR
+						)
+					)
+				)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem YoY =
+				VAR CurrentValue =
+					SELECTEDMEASURE()
+				VAR PreviousYearValue =
+					CALCULATE(
+						SELECTEDMEASURE(),
+						SAMEPERIODLASTYEAR(
+							'date'[full_date]
+						)
+					)
+				RETURN
+					IF(
+						ISBLANK(PreviousYearValue),
+						BLANK(),
+						CurrentValue - PreviousYearValue
+					)
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
+
+		calculationItem 'YoY %' =
+				VAR CurrentValue =
+					SELECTEDMEASURE()
+				VAR PreviousYearValue =
+					CALCULATE(
+						SELECTEDMEASURE(),
+						SAMEPERIODLASTYEAR(
+							'date'[full_date]
+						)
+					)
+				RETURN
+					DIVIDE(
+						CurrentValue - PreviousYearValue,
+						PreviousYearValue
+					)
+
+			formatStringDefinition = "0.00%;-0.00%;0.00%"
+
+		calculationItem 'Rolling 12 Months' =
+				VAR LastVisibleDate =
+					MAX(
+						'date'[full_date]
+					)
+				VAR RollingPeriod =
+					DATESINPERIOD(
+						'date'[full_date],
+						LastVisibleDate,
+						-12,
+						MONTH
+					)
+				RETURN
+					CALCULATE(
+						SELECTEDMEASURE(),
+						RollingPeriod
+					)
 
 			formatStringDefinition = SELECTEDMEASUREFORMATSTRING()
 
 	column 'Time Comparison'
 		dataType: string
+		lineageTag: 303a6ef1-ef19-4c13-9aa8-81d394e1397f
 		summarizeBy: none
 		sourceColumn: Name
 		sortByColumn: Ordinal
 
 	column Ordinal
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		lineageTag: c4f27d5e-45ac-4320-a375-6d676b62b7c3
+		summarizeBy: none
 		sourceColumn: Ordinal
 

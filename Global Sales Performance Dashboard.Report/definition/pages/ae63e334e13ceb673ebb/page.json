@@ -4,5 +4,37 @@
   "displayName": "Executive Overview",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "65841f0eb960481c8e45",
+      "target": "6392b40dc75343e5a325",
+      "type": "NoFilter"
+    },
+    {
+      "source": "65841f0eb960481c8e45",
+      "target": "9974938af6e4482fb36c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "65841f0eb960481c8e45",
+      "target": "9d76d039249748cebbb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8ef5d94428d4d099fb8",
+      "target": "6392b40dc75343e5a325",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8ef5d94428d4d099fb8",
+      "target": "9974938af6e4482fb36c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8ef5d94428d4d099fb8",
+      "target": "9d76d039249748cebbb9",
+      "type": "NoFilter"
+    }
+  ]
 }

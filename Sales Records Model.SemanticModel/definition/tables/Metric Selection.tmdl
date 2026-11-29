@@ -1,0 +1,37 @@
+table 'Metric Selection'
+	lineageTag: 94c2ea22-38f8-4633-a6fb-d530d09c5a1e
+
+	calculationGroup
+		precedence: 20
+
+		calculationItem Revenue = [Total Revenue]
+
+			formatStringDefinition = "#,0.00"
+
+		calculationItem Cost = [Total Cost]
+
+			formatStringDefinition = "#,0.00"
+
+		calculationItem Profit = [Total Profit]
+
+			formatStringDefinition = "#,0.00"
+
+		calculationItem 'Units Sold' = [Units Sold]
+
+			formatStringDefinition = "#,0"
+
+	column 'Metric Selection'
+		dataType: string
+		lineageTag: b11272e0-9ef1-4d2e-98d7-1eee99525641
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1fb8e2e6-7633-4fab-95f3-1e930ca22b7e
+		summarizeBy: none
+		sourceColumn: Ordinal
+

@@ -4,10 +4,10 @@
   "position": {
     "x": 1053.6,
     "y": 12,
-    "z": 0,
+    "z": 4000,
     "height": 112,
     "width": 210.4,
-    "tabOrder": 5
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,12 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Order Count"
+                  "Property": "Total Profit"
                 }
               },
-              "queryRef": "_Measures.Order Count",
-              "nativeQueryRef": "Orders",
-              "displayName": "Orders"
+              "queryRef": "_Measures.Total Profit",
+              "nativeQueryRef": "Total Profit"
             }
           ]
         }
@@ -214,23 +213,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "measureFilter",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Order Count"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

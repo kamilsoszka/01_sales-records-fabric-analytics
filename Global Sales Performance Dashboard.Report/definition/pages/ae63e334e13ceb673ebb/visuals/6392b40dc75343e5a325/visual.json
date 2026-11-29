@@ -4,10 +4,10 @@
   "position": {
     "x": 608.8,
     "y": 12,
-    "z": 0,
+    "z": 1000,
     "height": 112,
     "width": 210.4,
-    "tabOrder": 3
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,12 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Profit Margin %"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Measures.Profit Margin %",
-              "nativeQueryRef": "Profit Margin",
-              "displayName": "Profit Margin"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -214,23 +213,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "measureFilter",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Profit Margin %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -4,7 +4,7 @@
   "position": {
     "x": 12,
     "y": 12,
-    "z": 4,
+    "z": 6000,
     "height": 112,
     "width": 140,
     "tabOrder": 0
@@ -20,16 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "date"
+                      "Entity": "Metric Selection"
                     }
                   },
-                  "Property": "year"
+                  "Property": "Metric Selection"
                 }
               },
-              "queryRef": "date.year",
-              "nativeQueryRef": "Year",
-              "active": true,
-              "displayName": "Year"
+              "queryRef": "Metric Selection.Metric Selection",
+              "nativeQueryRef": "Metric Selection",
+              "active": true
             }
           ]
         }
@@ -57,8 +56,8 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "d",
-                    "Entity": "date",
+                    "Name": "m",
+                    "Entity": "Metric Selection",
                     "Type": 0
                   }
                 ],
@@ -71,10 +70,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "d"
+                                  "Source": "m"
                                 }
                               },
-                              "Property": "year"
+                              "Property": "Metric Selection"
                             }
                           }
                         ],
@@ -82,7 +81,21 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2019L"
+                                "Value": "'Revenue'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Cost'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Profit'"
                               }
                             }
                           ]
@@ -277,23 +290,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "yearFilter",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "date"
-              }
-            },
-            "Property": "year"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
