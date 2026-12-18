@@ -1,614 +1,126 @@
 # Sales Records Fabric Analytics
 
+[![CI](https://github.com/kamilsoszka/01_sales-records-fabric-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/kamilsoszka/01_sales-records-fabric-analytics/actions/workflows/ci.yml)
 [![Microsoft Fabric](https://img.shields.io/badge/Microsoft%20Fabric-End--to--End%20Analytics-742774?logo=microsoft&logoColor=white)](https://www.microsoft.com/microsoft-fabric)
-[![Power BI](https://img.shields.io/badge/Power%20BI-Direct%20Lake-F2C811?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
-[![Python](https://img.shields.io/badge/Python-Validation-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![SQL](https://img.shields.io/badge/SQL-Lakehouse%20Endpoint-CC2927?logo=microsoftsqlserver&logoColor=white)](https://learn.microsoft.com/fabric/data-engineering/lakehouse-sql-analytics-endpoint)
-[![DAX](https://img.shields.io/badge/DAX-Semantic%20Model-5A5A5A)](https://learn.microsoft.com/dax/)
-[![PBIR](https://img.shields.io/badge/PBIR-Report%20Automation-00B7C3)](https://learn.microsoft.com/power-bi/developer/projects/projects-report)
+[![Power BI](https://img.shields.io/badge/Power%20BI-Direct%20Lake%20%26%20PBIR-F2C811?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![Python](https://img.shields.io/badge/Python-3.12%20%7C%20PySpark%20%7C%20chispa-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A validation-driven Microsoft Fabric solution that transforms a synthetic **5,000,000-row sales source** into typed Delta tables, a dimensional model, a Direct Lake semantic model, an automated Power BI executive dashboard, and a separate semantic-model health solution.
-
-The repository demonstrates the complete analytical path from source profiling and deduplication to orchestration, semantic modeling, PBIR report engineering, Fabric REST API deployment, independent reconciliation, and Git-based documentation.
-
-![Global Sales Performance Dashboard](docs/images/global-sales-performance-dashboard.png)
+An end-to-end Microsoft Fabric analytics engineering solution transforming a synthetic **10,000,000-row Parquet sales feed** and enriched multi-version budget/dimension CSVs into typed Delta tables, a hardened Direct Lake semantic model, a programmatically engineered PBIR dashboard, and an automated semantic-model governance solution — backed by a local `pytest` / `chispa` / `ruff` test suite and GitHub Actions CI.
 
 > [!NOTE]
-> The source data is synthetic and intended for technical testing, data engineering, semantic modeling, report engineering, and analytics practice. It does not represent real commercial activity.
+> All data is synthetic and built for data engineering, Direct Lake semantic modeling, PBIR automation, and data quality testing.
 
 ---
 
-## Project highlights
-
-| Area | Verified implementation |
-|---|---|
-| Source scale | 5,000,000 synthetic sales rows |
-| Valid analytical transactions | 2,097,152 |
-| Exact duplicates removed | 2,902,848 |
-| Analytical model | 2 fact tables and 5 shared dimensions |
-| Storage | Microsoft Fabric Lakehouse and Delta tables |
-| Orchestration | Copy Job, Data Pipeline, and PySpark notebook |
-| Semantic layer | Direct Lake semantic model with reusable DAX measures |
-| Business report | 1 Power BI page: `Executive Overview` |
-| Report definition | 11 PBIR visual definitions on a `1280 × 720` canvas |
-| Automation | Python, PBIR JSON, and Microsoft Fabric REST APIs |
-| Model governance | Separate semantic-model audit notebook, model, and report |
-| Validation | DuckDB, Python, SQL, DAX, DAX Studio, SSMS, Tabular Editor, and PBIR checks |
-| Repository assets | 10 Fabric item definitions, 9 PNG images, and 1 PowerPoint presentation |
-
----
-
-## Why this repository is different
-
-This is not only a Power BI dashboard repository.
-
-The implementation treats data quality, schema enforcement, semantic-model design, report definitions, API deployment, and verification as parts of one engineered system. Critical results are reconciled through independent tools instead of being accepted from a single execution engine.
-
-The repository is relevant to:
-
-- **Data engineers** evaluating ingestion, deduplication, Delta storage, PySpark typing, and orchestration.
-- **Analytics engineers** reviewing dimensional modeling, Actual-versus-Budget logic, validation, and reconciliation.
-- **Power BI developers** working with Direct Lake, DAX, TMDL, PBIR, and programmatic report definitions.
-- **Solution architects** assessing separation of concerns, deployment controls, reproducibility, and operational constraints.
-- **Recruiters and technical reviewers** looking for evidence of an end-to-end Microsoft Fabric implementation rather than isolated screenshots.
-
----
-
-## Business outcomes
-
-The solution supports:
-
-- executive monitoring of revenue, profit, margin, orders, and budget attainment;
-- monthly Actual-versus-Budget analysis;
-- product and regional contribution analysis;
-- Top 5 product rankings by revenue, profit, and margin;
-- independent verification of business totals;
-- repeatable inspection of semantic-model structure and health.
-
----
-
-## Source investigation and data quality
-
-The original source was a flat CSV containing **5,000,000 synthetic sales records**.
-
-| Validation check | Result |
-|---|---:|
-| Original source rows | 5,000,000 |
-| Distinct complete rows | 2,097,152 |
-| Exact duplicate rows | 2,902,848 |
-| Conflicting duplicate Order IDs | 0 |
-| Maximum occurrences of one Order ID | 3 |
-
-The duplicated rows were identical across all 14 source columns. The raw source was preserved unchanged, while only exact duplicate rows were removed from the analytical output.
-
-```text
-5,000,000 original rows
-- 2,902,848 exact duplicate rows
-= 2,097,152 validated analytical rows
-```
-
-### Validation controls
-
-The workflow checks:
-
-- expected schema and source row count;
-- required fields;
-- duplicate Order IDs;
-- exact duplicates versus conflicting records;
-- positive units and nonnegative prices and costs;
-- Ship Date not earlier than Order Date;
-- Revenue = Units Sold × Unit Price;
-- Cost = Units Sold × Unit Cost;
-- Profit = Revenue − Cost;
-- unique primary and surrogate keys;
-- non-null foreign keys;
-- zero orphan dimension references;
-- unique product-month budget grain;
-- reconciled source, exported, Delta, SQL, semantic-model, and report totals.
-
-> [!IMPORTANT]
-> A critical validation failure is a stop condition. Dependent processing should not continue until the failed control is understood and corrected.
-
----
-
-## Dimensional and budget model
-
-The analytical layer contains two fact tables and five shared dimensions.
-
-| Table | Grain | Rows |
-|---|---|---:|
-| `sales` | One row per unique sales order | 2,097,152 |
-| `budget` | One product per month | 1,404 |
-| `date` | One row per calendar date | 3,956 |
-| `product` | One row per product type | 12 |
-| `geography` | One row per country-region combination | 185 |
-| `saleschannel` | One row per sales channel | 2 |
-| `orderpriority` | One row per priority | 4 |
+## Architecture
 
 ```mermaid
 flowchart LR
-    Date[date]
-    Product[product]
-    Geography[geography]
-    Channel[saleschannel]
-    Priority[orderpriority]
-    Sales[sales]
-    Budget[budget]
-
-    Date -->|order_date_key| Sales
-    Date -.->|ship_date_key inactive| Sales
-    Product -->|product_key| Sales
-    Geography -->|geography_key| Sales
-    Channel -->|sales_channel_key| Sales
-    Priority -->|order_priority_key| Sales
-    Date -->|budget_month_key| Budget
-    Product -->|product_key| Budget
-```
-
-### Budget assumptions
-
-Budget rows are generated from prior-year product-month actuals.
-
-| Metric | Growth factor |
-|---|---:|
-| Units | 1.03 |
-| Revenue | 1.05 |
-| Cost | 1.04 |
-| Profit | Budget Revenue minus Budget Cost |
-
-Budget comparisons begin in 2011 because 2010 provides the prior-year baseline. September 2020 is an incomplete reporting month and is excluded where a complete-period comparison is required.
-
----
-
-## Solution architecture
-
-```mermaid
-flowchart LR
-    A[5m Sales CSV] --> B[Google Colab and DuckDB]
-    B --> C[Profiling and Exact Deduplication]
-    C --> D[Star Schema and Product-Month Budget]
-    D --> E[Seven Analytical CSV Files]
-    E --> F[OneDrive]
-    F --> G[Fabric Copy Job]
-    G --> H[Lakehouse Delta Tables]
-    H --> I[PySpark Type Enforcement]
-    I --> J[Direct Lake Semantic Model]
-    J --> K[Executive Power BI Dashboard]
-
-    L[Fabric Data Pipeline] --> G
-    L --> I
-    L --> M[Semantic Model Refresh]
-
-    E --> N[Python Validation]
-    H --> O[SQL Endpoint Validation]
-    J --> P[DAX and Metadata Validation]
-
-    K --> Q[PBIR Report Designer Notebook]
-    Q --> R[Fabric REST API]
-    R --> S[Stored Definition Verification]
-
-    J --> T[Semantic Model Audit Notebook]
-    T --> U[Semantic Model Health Model]
-    U --> V[Semantic Model Health Report]
+    SP[SharePoint / OneDrive<br/>sales.parquet + 6 CSVs] --> CJ[CopyJob_1<br/>V-Order Overwrite]
+    SP --> CP[Data Pipeline Copy<br/>Files/raw/sales.parquet]
+    CJ --> FT[Fix_Sales_Records_Data_Types<br/>Idempotent Schema & Cast-Null Gate]
+    CP --> FT
+    FT --> DL[(SalesRecordsLakehouse<br/>7 Typed Delta Tables)]
+    DL --> DQ[Validate_Analytics_Layer<br/>PK / Grain / 8 FKs / Arithmetic]
+    DL --> SM[Sales Records Model<br/>Direct Lake + Calc Groups]
+    SM --> RPT[Global Sales Performance Dashboard<br/>2-Page Coded PBIR]
+    SM --> AUD[Audit_Sales_Records_Semantic_Model<br/>sempy Governance Tables]
+    AUD --> HM[Semantic Model Health<br/>Model & Report]
+    RPT -.-> API[GlobalSalesReport_Designer<br/>Fabric REST API Automation]
 ```
 
 ---
 
-## Microsoft Fabric implementation
+## Verified Lakehouse & Model Metrics (10M Schema)
 
-The repository contains ten version-controlled Microsoft Fabric item definitions:
+| Table | Role | Grain | Rows | Columns |
+|---|---|---|---:|---:|
+| `dbo.sales` | Fact | One order line (`sales_key`) | 10,000,000 | 17 |
+| `dbo.budget` | Fact | Month × Product × Region × Version | 204,316 | 16 |
+| `dbo.date` | Dimension | Calendar day (`2021-01-01` – `2026-12-31`) | 2,191 | 22 |
+| `dbo.product` | Dimension | Product SKU (`product_key`) | 240 | 24 |
+| `dbo.geography` | Dimension | Country (`geography_key`) | 30 | 18 |
+| `dbo.saleschannel` | Dimension | Channel (`sales_channel_key`) | 2 | 9 |
+| `dbo.orderpriority` | Dimension | Priority (`order_priority_key`) | 4 | 8 |
 
-1. `Audit_Sales_Records_Semantic_Model.Notebook`
-2. `CopyJob_1.CopyJob`
-3. `Fix_Sales_Records_Data_Types.Notebook`
-4. `Global Sales Performance Dashboard.Report`
-5. `GlobalSalesReport_Designer.Notebook`
-6. `Load_Sales_Records.DataPipeline`
-7. `Sales Records Model.SemanticModel`
-8. `SalesRecordsLakehouse.Lakehouse`
-9. `Semantic Model Health Report.Report`
-10. `Semantic Model Health.SemanticModel`
+### Reconciled Financial Totals (`2021-01-01` – `2026-11-26`)
 
-### Orchestration sequence
-
-```text
-Copy Job
-   ↓
-Data-Type Enforcement Notebook
-   ↓
-Semantic Model Refresh
-```
-
-The Copy Job uses `Full copy + Overwrite`, preventing duplicate appends during repeated executions. The semantic model is refreshed only after loading and type enforcement complete successfully.
-
-![Microsoft Fabric pipeline](docs/images/02_fabric_pipeline.png)
-
-### Explicit type enforcement
-
-CSV does not preserve physical data types. The post-copy notebook therefore enforces the analytical contract before refresh.
-
-| Column category | Target type |
-|---|---|
-| Fact keys | `BIGINT` |
-| Dimension keys | `INT` |
-| Dates | `DATE` |
-| Financial values | `DECIMAL(18,2)` |
-| Percentages | `DECIMAL(18,4)` |
-| Budget growth factors | `DECIMAL(6,4)` |
-| Weekend flag | `BOOLEAN` |
-| Descriptive attributes | `STRING` |
+| Dataset / Version | Rows | Revenue (USD) | Cost (USD) | Profit (USD) | Margin |
+|---|---:|---:|---:|---:|---:|
+| **Actual Sales (`dbo.sales`)** | 10,000,000 | $5,577,939,504.08 | $4,175,324,898.14 | $1,402,614,605.94 | 25.15% |
+| **Budget — `Original`** | 102,158 | $5,629,938,372.16 | $3,869,342,766.26 | $1,760,595,605.90 | 31.27% |
+| **Budget — `Q3_Reforecast`** | 102,158 | $5,632,325,752.25 | $3,869,941,394.95 | $1,762,384,357.30 | 31.29% |
 
 ---
 
-## Direct Lake semantic model
+## Engineering Hardening Implemented (v2.0.0)
 
-`Sales Records Model` runs in Direct Lake mode over Delta tables in OneLake.
-
-The semantic layer includes:
-
-- two fact tables and five dimensions;
-- seven active relationships;
-- one inactive Ship Date relationship;
-- a marked Date table;
-- chronological sort rules;
-- a dedicated `_Measures` table;
-- Sales, Budget, Shipping, and Variance display folders.
-
-Core measures include:
-
-- Total Revenue, Cost, and Profit;
-- Profit Margin %;
-- Units Sold and Order Count;
-- Average Order Value and Average Delivery Days;
-- Revenue by Ship Date;
-- Budget Revenue, Cost, Profit, and Units;
-- Revenue and Profit variances;
-- Budget attainment percentages.
-
-Centralizing the calculations in the semantic model avoids reproducing business logic independently in report visuals.
+- **Idempotent 10M Ingestion & Strict Type Enforcement:** `Fix_Sales_Records_Data_Types.Notebook` enforces exact Spark SQL contracts on both `Files/raw/sales.parquet` (10M rows) and all 6 CSV-sourced Delta tables (`budget`, `date`, `product`, `geography`, `saleschannel`, `orderpriority`), failing fast on cast-induced `NULL`s and enabling V-Order.
+- **Real Data Quality Gate (`Validate_Analytics_Layer.Notebook`):** Verifies row/column contracts, primary key uniqueness, 4-column `budget` grain uniqueness, 8 foreign-key referential integrity joins (zero orphans), and arithmetic/domain invariants (`total_profit = total_revenue - total_cost`, `ship_date_key >= order_date_key`), persisting results to `dbo.analytics_layer_validation`.
+- **Direct Lake Semantic Model Hardening (`Sales Records Model` & `Semantic Model Health`):**
+  - Disabled Auto Date/Time (`__PBI_TimeIntelligenceEnabled = 0`) and marked `date` as `dataCategory: Time`.
+  - Fixed budget version double-counting (`Selected Budget Version` defaulting to `"Original"` when unfiltered) and guarded cross-filtered dimension context via `[Budget Context OK]`.
+  - Fixed percentage/factor formatting (removing incorrect `$` currency masks), hid surrogate/FK keys and raw numeric fact columns (`discourageImplicitMeasures` enabled on both models), and fixed `KPI Total Model Rows` in `Semantic Model Health` to return a numeric measure instead of text.
+- **Programmatic PBIR Dashboard (`Global Sales Performance Dashboard`):**
+  - **Page 1 — `Executive Overview`:** 4 slicers (`Year`, `Region`, `Item Type`, `Budget Version`), 5 KPI cards, monthly `Revenue vs Budget` trend (`date[year_month]`), `Revenue & Profit by Region`, `Top 5 Products by Revenue`, and `Item Type Performance: Actual vs Budget` matrix.
+  - **Page 2 — `Time Intelligence & Matrix`:** Dynamic `Metric Selection` and `Time Comparison` calculation-group slicers driving YoY/period comparison matrices alongside an `Item Type × Month` revenue heatmap.
+- **Streamlined Fabric Notebooks & CI/CD:**
+  - Replaced 16,000+ lines of duplicated scratchpad cells across `Audit_Sales_Records_Semantic_Model` and `GlobalSalesReport_Designer` with clean, context-aware scripts; removed working scratchpad `Export_Report_PBIR_Inventory.Notebook`.
+  - Added `src/sales_analytics/` (`contracts.py`, `dq.py`, `pbip_validator.py`) with **15 positive & negative `pytest` + `chispa` tests**, `ruff` lint/format checks, and secret scanning in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ---
 
-## Global Sales Performance Dashboard
-
-`Global Sales Performance Dashboard` is a focused, single-page Power BI report connected to `Sales Records Model`.
-
-The PBIR definition confirms:
-
-- exactly **one report page**;
-- page name: **Executive Overview**;
-- active page ID: `ae63e334e13ceb673ebb`;
-- canvas size: **1280 × 720**;
-- display option: `FitToPage`;
-- **11 visual definition folders** on the page.
-
-The dashboard presents the executive analytical view through KPI cards, Actual-versus-Budget analysis, product rankings, regional contribution, and a Year filter.
-
-For the displayed 2019 selection:
-
-| KPI | Value |
-|---|---:|
-| Revenue | 260.84bn |
-| Profit | 76.96bn |
-| Profit Margin | 29.50% |
-| Revenue versus Budget | 95.24% |
-| Orders | 196K |
-
-![Executive Overview](docs/images/global-sales-performance-dashboard.png)
-
-The single-page design is intentional: it prioritizes the key decisions and comparisons without adding navigation or duplicating analytical content across multiple pages.
-
----
-
-## PBIR and Fabric REST API automation
-
-`GlobalSalesReport_Designer` treats the report definition as a controlled deployment artifact rather than a collection of manual UI changes.
-
-### Workflow
-
-```text
-Retrieve report definition
-        ↓
-Decode InlineBase64 PBIR parts
-        ↓
-Inspect pages and visual definitions
-        ↓
-Validate report paths, visual IDs, and model binding
-        ↓
-Build and validate changes in memory
-        ↓
-Update the complete report definition
-        ↓
-Poll the long-running Fabric operation
-        ↓
-Retrieve and verify the stored report state
-```
-
-### API operations
-
-```text
-POST /v1/workspaces/{workspaceId}/reports/{reportId}/getDefinition
-POST /v1/workspaces/{workspaceId}/reports/{reportId}/updateDefinition
-GET  /v1/operations/{operationId}
-GET  /v1/operations/{operationId}/result
-```
-
-Authentication is obtained from the Fabric notebook environment:
-
-```python
-notebookutils.credentials.getToken("pbi")
-```
-
-No access token, username, password, or client secret is hardcoded.
-
-### Defensive controls
-
-Before deployment, the notebook validates the current report structure and restricts the expected update scope. The workflow also prepares `rollback_request_body` from the pre-update definition, polls asynchronous operations, and checks the definition stored by Fabric after deployment.
-
-The rollback payload remains available only during the active notebook session unless it is explicitly persisted.
-
----
-
-## Semantic-model health solution
-
-The repository separates business reporting from semantic-model inspection through:
-
-- `Audit_Sales_Records_Semantic_Model.Notebook`;
-- `Semantic Model Health.SemanticModel`;
-- `Semantic Model Health Report.Report`.
-
-This provides a dedicated analytical surface for model inventory and health results instead of mixing governance information into the business dashboard.
-
-![Semantic Model Health KPI Overview](docs/images/semantic-model-health-kpi-overview.png)
-
-![Semantic Model Health Model Inventory](docs/images/semantic-model-health-model-inventory.png)
-
-The health solution complements external inspection with DAX Studio, Tabular Editor, and SQL tools. It does not replace those tools.
-
----
-
-## Verified results
-
-### Sales
-
-| Metric | Verified result |
-|---|---:|
-| Rows | 2,097,152 |
-| Distinct orders | 2,097,152 |
-| Revenue | 2,791,311,290,134.26 |
-| Cost | 1,967,789,425,687.73 |
-| Profit | 823,521,864,446.53 |
-| Profit margin | 29.50% |
-| Units sold | 10,486,803,584 |
-| Average order value | 1,331,000.94 |
-| Average delivery time | 25.00 days |
-
-### Budget
-
-| Metric | Verified result |
-|---|---:|
-| Rows | 1,404 |
-| Revenue | 2,671,195,633,124.52 |
-| Cost | 1,865,176,353,940.69 |
-| Profit | 806,019,279,183.83 |
-| Units | 9,844,570,623 |
-
-### Actual versus Budget
-
-| Metric | Verified result |
-|---|---:|
-| Revenue variance | 120,115,657,009.74 |
-| Revenue variance % | 4.50% |
-| Revenue budget attainment | 104.50% |
-| Profit variance | 17,502,585,262.70 |
-| Profit variance % | 2.17% |
-| Profit budget attainment | 102.17% |
-
----
-
-## Cross-tool validation
-
-```text
-Google Colab                    PASS
-DuckDB                          PASS
-Fabric Copy Job                 PASS
-Fabric Notebook                 PASS
-Fabric SQL Analytics Endpoint   PASS
-Semantic Model Refresh          PASS
-DAX Query View                  PASS
-DAX Studio                      PASS
-SQL Server Management Studio    PASS
-Visual Studio Code / Python     PASS
-Tabular Editor BPA              PASS
-PBIR Report Validation          PASS
-Fabric REST API Deployment      PASS
-```
-
-The purpose of this cross-tool approach is not to maximize the number of technologies used. It is to reduce the risk of validating a result only within the engine that produced it.
-
----
-
-## Engineering practices
-
-| Practice | Implementation |
-|---|---|
-| Raw-data preservation | Original source remains unchanged |
-| Exact deduplication | Only identical complete rows are removed |
-| Idempotent ingestion | Full copy with overwrite prevents duplicate appends |
-| Explicit data contract | Required schema, data types, keys, grains, and totals are checked |
-| Fail-fast execution | Critical validation failures stop dependent processing |
-| Separation of concerns | Ingestion, typing, modeling, reporting, audit, and deployment remain separate |
-| Independent reconciliation | Python, DuckDB, SQL, DAX, and report outputs are compared |
-| Secure notebook authentication | Fabric-issued token is used instead of hardcoded credentials |
-| Controlled PBIR update | Expected paths, IDs, binding, and update scope are validated |
-| Post-deployment verification | Stored report definition is checked after the API operation |
-| Rollback preparation | Pre-update definition is retained in memory as a rollback payload |
-| Version control | Supported Fabric definitions are stored through native Git integration |
-| Transparent limitations | Implemented and non-implemented capabilities are clearly separated |
-
----
-
-## Repository inventory
-
-| Component | Count |
-|---|---:|
-| Microsoft Fabric item definitions | 10 |
-| Notebooks | 3 |
-| Power BI reports | 2 |
-| Semantic models | 2 |
-| Data pipelines | 1 |
-| Copy Jobs | 1 |
-| Lakehouses | 1 |
-| PNG documentation images | 9 |
-| PowerPoint presentations | 1 |
-
-The total number of physical files is intentionally not hardcoded. Fabric-managed folders contain generated metadata whose file count can change after synchronization even when the logical solution inventory remains unchanged.
-
----
-
-## Repository structure
+## Repository Structure
 
 ```text
 .
-├── Audit_Sales_Records_Semantic_Model.Notebook/
-├── CopyJob_1.CopyJob/
-├── Fix_Sales_Records_Data_Types.Notebook/
-├── Global Sales Performance Dashboard.Report/
-├── GlobalSalesReport_Designer.Notebook/
-├── Load_Sales_Records.DataPipeline/
-├── Sales Records Model.SemanticModel/
-├── SalesRecordsLakehouse.Lakehouse/
-├── Semantic Model Health Report.Report/
-├── Semantic Model Health.SemanticModel/
-├── docs/
-│   └── images/
-│       ├── .gitkeep
-│       ├── 01_fabric_workspace.png
-│       ├── 02_fabric_pipeline.png
-│       ├── 03_ssms_sql_endpoint.png
-│       ├── 04_dax_studio.png
-│       ├── 05_tabular_editor.png
-│       ├── 06_visual_studio_code.png
-│       ├── global-sales-performance-dashboard.png
-│       ├── semantic-model-health-kpi-overview.png
-│       └── semantic-model-health-model-inventory.png
-├── LICENSE
-├── README.md
-└── Sales-Records-Fabric-Analytics-Presentation.pptx
+├── .github/workflows/ci.yml                     # Ruff, secret scan, PySpark/chispa & PBIP/TMDL tests
+├── src/sales_analytics/
+│   ├── contracts.py                             # 10M Lakehouse schema contracts, keys & FK graph
+│   ├── dq.py                                    # Strict Spark schema enforcement & DQ invariants
+│   └── pbip_validator.py                        # TMDL & PBIR structural + visual-binding validator
+├── tests/                                       # 15 positive/negative unit & repo-artifact tests
+├── CopyJob_1.CopyJob/                           # SharePoint CSV -> Lakehouse (V-Order, no truncation)
+├── Load_Sales_Records.DataPipeline/             # Parallel CopyJob + Parquet copy -> Typing -> Refresh
+├── Fix_Sales_Records_Data_Types.Notebook/       # Idempotent typing + cast-null gate for all 7 tables
+├── Validate_Analytics_Layer.Notebook/           # PK/FK/grain/arithmetic DQ gate -> Delta log
+├── Audit_Sales_Records_Semantic_Model.Notebook/ # sempy metadata audit -> 4 health Delta tables
+├── GlobalSalesReport_Designer.Notebook/         # Parameterized Fabric REST API PBIR automation
+├── Sales Records Model.SemanticModel/           # Direct Lake star schema + Calculation Groups
+├── Global Sales Performance Dashboard.Report/   # 2-page PBIR executive & time-intelligence report
+├── Semantic Model Health.SemanticModel/         # Direct Lake model over semantic audit tables
+├── Semantic Model Health Report.Report/         # 2-page model governance report
+├── SalesRecordsLakehouse.Lakehouse/             # Lakehouse definition & ALM settings
+├── pyproject.toml
+├── SECURITY.md
+└── LICENSE
 ```
 
 ---
 
-## Reproduction workflow
+## Local Verification & CI
 
-1. Download the synthetic 5m Sales Records dataset.
-2. Preserve the original source without modification.
-3. Profile all rows with Google Colab and DuckDB.
-4. Distinguish exact duplicates from conflicting records.
-5. Remove exact duplicates only.
-6. Standardize column names and apply explicit data types.
-7. Create surrogate keys, facts, and dimensions.
-8. Generate the product-month budget.
-9. Validate keys, grains, formulas, relationships, and totals.
-10. Export the seven analytical CSV files.
-11. Upload the files to the OneDrive `sales-records` folder.
-12. Create the Fabric workspace and Lakehouse.
-13. Configure the Copy Job with `Full copy + Overwrite`.
-14. Run the type-enforcement notebook.
-15. Refresh and validate the Direct Lake semantic model.
-16. Validate results through SQL, Python, and DAX.
-17. Deploy and verify the Executive Overview through the PBIR notebook.
-18. Run the semantic-model audit and refresh the health solution.
-19. Commit supported Fabric definitions through native Git integration.
-
-Connections, credentials, capacity assignments, and private environment settings must be recreated outside Git.
-
----
-
-## How to use this repository
-
-### Architecture reference
-
-Use the repository to review an end-to-end Fabric path:
-
-```text
-Source profiling
-→ dimensional transformation
-→ Fabric ingestion
-→ Delta storage
-→ Direct Lake
-→ semantic model
-→ Power BI
-→ PBIR automation
-→ semantic-model health reporting
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+ruff check .
+ruff format --check .
+pytest -v
+python -m sales_analytics.pbip_validator
 ```
 
-### PBIR automation reference
-
-Use `GlobalSalesReport_Designer.Notebook` as an implementation reference for retrieving, decoding, validating, updating, polling, and verifying Fabric report definitions.
-
-### Data-quality reference
-
-Reuse the validation pattern by replacing the expected schema, business rules, model grains, key definitions, and reconciliation totals for another source.
-
-### Portfolio and technical-review evidence
-
-Use the code, model definitions, screenshots, and presentation to discuss concrete design choices such as exact deduplication, overwrite-based ingestion, Direct Lake modeling, inactive date relationships, safe API updates, and independent reconciliation.
-
 ---
 
-## Operational considerations
+## Known Limitations & Operational Notes
 
-- CSV files do not preserve physical types, so the sequence `Copy → Type Enforcement → Validation → Refresh` is required.
-- Fabric can update generated metadata during Git synchronization; all changes should be reviewed before merge.
-- PBIR schemas can evolve between Power BI versions; automation must validate current paths and structures.
-- Fabric report-definition updates can be asynchronous; clients must poll the operation status.
-- The prepared rollback payload should be persisted securely for a production deployment process.
-- OneLake data, credentials, and private connections are not stored in Git.
-- Trial-capacity performance should not be treated as a production-capacity benchmark.
-
----
-
-## Limitations
-
-- The source is synthetic.
-- Budget values use predefined prior-year growth assumptions.
-- Budget is maintained at product-month grain only.
-- Geography and channel budget allocation are outside the current scope.
-- September 2020 is an incomplete reporting period.
-- The business dashboard contains one Executive Overview page.
-- CSV files require post-ingestion type enforcement.
-- The project was developed with Microsoft Fabric Trial capacity.
-- Git stores supported definitions, not OneLake data.
-- Credentials and private connections must be recreated after deployment.
-- PBIR structures may change between schema versions.
-- The rollback request is not persisted automatically.
-- Deployment pipelines and automated CI/CD validation are outside the current scope.
-
----
-
-## Skills demonstrated
-
-- Microsoft Fabric, OneLake, Lakehouse, and Delta Lake
-- Fabric Data Factory, Copy Job, Data Pipeline, and Notebook
-- PySpark schema enforcement
-- Direct Lake semantic modeling
-- Dimensional modeling and product-month budgeting
-- DAX, TMDL, and inactive relationships
-- Power BI Project and PBIR JSON
-- Microsoft Fabric REST APIs
-- Python report-definition automation
-- Semantic-model auditing and health reporting
-- DuckDB, SQL, and cross-engine reconciliation
-- DAX Studio, Tabular Editor, SSMS, and Visual Studio Code
-- Native Fabric Git integration and technical documentation
-
----
-
-## Project presentation
-
-[Download the project presentation](Sales-Records-Fabric-Analytics-Presentation.pptx)
+- **Synthetic Data & External Source Generation:** The 10M-row Parquet and enriched CSV files are synthetic and generated externally before SharePoint/OneDrive ingestion; the upstream generator script is not stored in this repository.
+- **Standalone Validation Step:** `Validate_Analytics_Layer.Notebook` is versioned and hardened in Git, and can be wired after `Fix_Sales_Records_Data_Types` inside `Load_Sales_Records.DataPipeline` in Fabric UI (Fabric pipeline item references require workspace-resolved artifact GUIDs).
+- **Direct Lake `_Measures` Container:** `_Measures` uses a single-row calculated container (`mode: import`), while all 7 analytical fact and dimension tables use `mode: directLake`.
+- **Visual Assets:** Legacy screenshots in `docs/images/` and `Sales-Records-Fabric-Analytics-Presentation.pptx` reflect earlier `v1.x` iterations and should be refreshed from the live Fabric workspace after syncing `v2.0.0`.
+- **Trial Capacity & Connections:** Developed on Microsoft Fabric Trial capacity; SharePoint/OneDrive connections and workspace capacity bindings must be configured outside Git.
 
 ---
 
