@@ -64,7 +64,7 @@ flowchart LR
   - Fixed budget version double-counting (`Selected Budget Version` defaulting to `"Original"` when unfiltered) and guarded cross-filtered dimension context via `[Budget Context OK]`.
   - Fixed percentage/factor formatting (removing incorrect `$` currency masks), hid surrogate/FK keys and raw numeric fact columns (`discourageImplicitMeasures` enabled on both models), and fixed `KPI Total Model Rows` in `Semantic Model Health` to return a numeric measure instead of text.
 - **Programmatic PBIR Dashboard (`Global Sales Performance Dashboard`):**
-  - **Page 1 — `Executive Overview`:** 4 slicers (`Year`, `Region`, `Item Type`, `Budget Version`), 5 KPI cards, monthly `Revenue vs Budget` trend (`date[year_month]`), `Revenue & Profit by Region`, `Top 5 Products by Revenue`, and `Item Type Performance: Actual vs Budget` matrix.
+  - **Page 1 — `Executive Overview`:** 4 slicers (`Year`, `Region`, `Item Type`, `Budget Version`), 5 KPI cards, quarterly `Revenue vs Budget` trend (`date[year_quarter]`), `Revenue & Profit by Region`, `Top 5 Products by Revenue`, and `Item Type Performance: Actual vs Budget` matrix.
   - **Page 2 — `Time Intelligence & Matrix`:** Dynamic `Metric Selection` and `Time Comparison` calculation-group slicers driving YoY/period comparison matrices alongside an `Item Type × Month` revenue heatmap.
 - **Streamlined Fabric Notebooks & CI/CD:**
   - Replaced 16,000+ lines of duplicated scratchpad cells across `Audit_Sales_Records_Semantic_Model` and `GlobalSalesReport_Designer` with clean, context-aware scripts; removed working scratchpad `Export_Report_PBIR_Inventory.Notebook`.

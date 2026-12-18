@@ -3,7 +3,7 @@
   "name": "69b51b66f937aad25059",
   "position": {
     "x": 16,
-    "y": 88,
+    "y": 90,
     "z": 4000,
     "width": 240,
     "height": 92,
@@ -41,39 +41,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Total Revenue'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0F172A'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

@@ -3,10 +3,10 @@
   "name": "25aa9b918732407ed07a",
   "position": {
     "x": 964,
-    "y": 88,
+    "y": 90,
     "z": 3700,
     "width": 300,
-    "height": 88,
+    "height": 90,
     "tabOrder": 3700
   },
   "visual": {
@@ -41,39 +41,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Profit Margin %'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0F172A'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

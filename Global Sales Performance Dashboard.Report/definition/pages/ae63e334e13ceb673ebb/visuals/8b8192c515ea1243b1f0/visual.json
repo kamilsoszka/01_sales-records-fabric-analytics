@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8b8192c515ea1243b1f0",
   "position": {
-    "x": 576,
-    "y": 460,
+    "x": 528,
+    "y": 458,
     "z": 1000,
-    "width": 688,
-    "height": 248,
+    "width": 736,
+    "height": 250,
     "tabOrder": 1000
   },
   "visual": {
@@ -78,21 +78,6 @@
               "queryRef": "_Measures.Revenue Budget Attainment %",
               "nativeQueryRef": "Attainment %",
               "displayName": "Attainment %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Total Profit"
-                }
-              },
-              "queryRef": "_Measures.Total Profit",
-              "nativeQueryRef": "Profit",
-              "displayName": "Profit"
             },
             {
               "field": {
