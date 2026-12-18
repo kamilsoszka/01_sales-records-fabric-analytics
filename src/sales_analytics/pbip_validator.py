@@ -222,6 +222,10 @@ def validate_report(
 
             if z is not None and (not isinstance(z, int) or z < 0):
                 errors.append(f"{visual_file}: z-order must be a non-negative integer, got {z!r}")
+            for flt in visual_data.get("filterConfig", {}).get("filters", []):
+                for cond in flt.get("filter", {}).get("Where", []):
+                    if isinstance(cond, dict) and "Top" in cond.get("Condition", {}):
+                        errors.append(f"{visual_file}: invalid PBIR filter Condition.Top")
 
     if expected_pages is not None and list(expected_pages) != actual_display_names:
         errors.append(

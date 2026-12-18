@@ -311,50 +311,86 @@
           "Version": 2,
           "From": [
             {
-              "Name": "p",
-              "Entity": "product",
-              "Type": 0
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "p",
+                        "Entity": "product",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "m",
+                        "Entity": "_Measures",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "p"
+                            }
+                          },
+                          "Property": "product_name"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "Total Revenue"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 5
+                  }
+                }
+              },
+              "Type": 2
             },
             {
-              "Name": "m",
-              "Entity": "_Measures",
+              "Name": "p",
+              "Entity": "product",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "Top": {
-                  "Count": 5,
-                  "OrderBy": [
+                "In": {
+                  "Expressions": [
                     {
-                      "Expression": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "m"
-                            }
-                          },
-                          "Property": "Total Revenue"
-                        }
-                      },
-                      "Direction": 2
-                    }
-                  ]
-                }
-              },
-              "Target": [
-                {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Source": "p"
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "product_name"
                       }
-                    },
-                    "Property": "product_name"
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
                   }
                 }
-              ]
+              }
             }
           ]
         }
