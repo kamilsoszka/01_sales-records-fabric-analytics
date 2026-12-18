@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sales-records-fabric-analytics"
+version = "2.0.0"
+description = "Data quality, PySpark contract validation, and PBIR/TMDL governance toolkit for Sales Records Fabric Analytics."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "chispa>=0.10.1",
+  "pyspark>=3.5.3,<4.0.0",
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [
+  "Audit_Sales_Records_Semantic_Model.Notebook",
+  "Export_Report_PBIR_Inventory.Notebook",
+  "Fix_Sales_Records_Data_Types.Notebook",
+  "GlobalSalesReport_Designer.Notebook",
+  "Validate_Analytics_Layer.Notebook",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
