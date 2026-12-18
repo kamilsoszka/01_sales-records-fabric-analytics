@@ -18,7 +18,12 @@ def test_sales_records_model_and_dashboard_are_valid() -> None:
     report_dir = REPO_ROOT / "Global Sales Performance Dashboard.Report"
 
     assert validate_semantic_model(model_dir) == []
-    assert validate_report(report_dir, expected_pages=["Executive Overview", "Gradient"]) == []
+    assert (
+        validate_report(
+            report_dir, expected_pages=["Executive Overview", "Time Intelligence & Matrix"]
+        )
+        == []
+    )
     assert validate_visual_bindings(report_dir, model_dir) == []
 
 
