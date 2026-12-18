@@ -30,7 +30,7 @@ The dashboard answers four commercial questions across **2021–2026**:
 | **Budget — `Original`** | `2021-01` – `2026-12` | 102,158 | $5,629,938,372.16 | $3,869,342,766.26 | $1,760,595,605.90 | 31.27% |
 | **Budget — `Q3_Reforecast`** | `2021-01` – `2026-12` | 102,158 | $5,632,325,752.25 | $3,869,941,394.95 | $1,762,384,357.30 | 31.29% |
 
-**Analytical takeaway:** Even with December 2026 incomplete (actuals end on `2026-11-26`), revenue reaches **99.08%** of the full-year `2021–2026` `Original` budget ($5.58B vs $5.63B). Realized profit margin (**25.15%**), however, trails the **31.27%** budget margin by **6.12 pp** ($1.40B vs $1.76B profit), showing that cost efficiency—not top-line volume—is the primary variance driver.
+**Analytical takeaway:** Even with December 2026 incomplete (actuals end on `2026-11-26`), revenue reaches **99.08%** of the full-year `2021–2026` `Original` budget ($5.58B vs $5.63B, `-0.92%`). Realized profit margin (**25.15%**) trails the **31.27%** budget margin by **6.12 pp** ($1.40B vs $1.76B profit) because actual cost (**$4.18B**) exceeds the **$3.87B** budget cost by **+7.91%** (`+$306.0M`), confirming cost structure—rather than top-line volume—as the primary variance driver. Meanwhile, `Q3_Reforecast` differs from `Original` by only **+0.04%** in budgeted revenue (`+$2.39M`), keeping full-year targets nearly identical across versions.
 
 ---
 
@@ -70,6 +70,7 @@ flowchart LR
 ### Input Feed Schema & Control Sums (`Documents/sales-records`)
 
 - **`sales.parquet`** (15 source columns, **10,000,000 rows**): `sales_key`, `order_id`, `order_date_key`, `ship_date_key`, `product_key`, `geography_key`, `sales_channel_key`, `order_priority_key`, `units_sold`, `net_unit_price_usd`, `unit_cost_usd`, `net_revenue_usd`, `net_profit_usd`, `profit_margin_pct`, `delivery_days`.
+  - **Transformation (`15 -> 17` columns in `Fix_Sales_Records_Data_Types.Notebook`):** renames `net_unit_price_usd -> unit_price`, `net_revenue_usd -> total_revenue`, and `net_profit_usd -> total_profit`, and derives two additional `decimal(18,2)` columns: `total_cost = net_revenue_usd - net_profit_usd` and `unit_margin = net_unit_price_usd - unit_cost_usd`.
   - **Control sums:** `SUM(units_sold) = 145,543,289`, `SUM(net_revenue_usd) = $5,577,939,504.08`, `SUM(net_profit_usd) = $1,402,614,605.94`, `MIN(order_date_key) = 20210101`, `MAX(order_date_key) = 20261126`.
 - **6 Dimension & Budget CSVs** (`budget.csv`: 204,316 rows, `date.csv`: 2,191 rows, `product.csv`: 240 rows, `geography.csv`: 30 rows, `saleschannel.csv`: 2 rows, `orderpriority.csv`: 4 rows): ingested by `CopyJob_1` (`applyVOrder: true`, `allowDataTruncation: false`) and strictly typed by `Fix_Sales_Records_Data_Types.Notebook`.
 
