@@ -141,6 +141,15 @@ table budget
 
 		annotation SummarizationSetBy = Automatic
 
+	column region
+		dataType: string
+		lineageTag: 608da780-21d2-4069-99c5-6cd8d5d85757
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
 	partition budget = entity
 		mode: directLake
 		source

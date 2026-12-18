@@ -40,6 +40,12 @@
             "dependencyConditions": [
               "Succeeded"
             ]
+          },
+          {
+            "activity": "Copy_sales_parquet",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
           }
         ]
       },
@@ -72,6 +78,77 @@
             ]
           }
         ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "BinarySource",
+            "formatSettings": {
+              "type": "BinaryReadSettings"
+            },
+            "storeSettings": {
+              "type": "SharePointOnlineFileReadSettings",
+              "recursive": true
+            },
+            "datasetSettings": {
+              "type": "Binary",
+              "typeProperties": {
+                "location": {
+                  "type": "SharePointOnlineFileLocation",
+                  "folderPath": "Documents/sales-records",
+                  "fileName": "sales.parquet"
+                }
+              },
+              "externalReferences": {
+                "connection": "7add6bf8-e5fb-4ae2-8500-a56e5f9e90cf"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "LakehouseWriteSettings"
+            },
+            "datasetSettings": {
+              "type": "Binary",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "folderPath": "raw",
+                  "fileName": "sales.parquet"
+                }
+              },
+              "connectionSettings": {
+                "name": "SalesRecordsLakehouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "80ea7596-7a74-9b61-43d4-ef6b78d6335e",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Files"
+                  },
+                  "externalReferences": {
+                    "connection": "efd12462-a90b-4758-81d3-1c900e78b8d6"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy_sales_parquet",
+        "dependsOn": []
       }
     ]
   }

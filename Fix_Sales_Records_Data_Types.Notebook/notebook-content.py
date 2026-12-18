@@ -22,153 +22,238 @@
 
 # CELL ********************
 
+from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
+from pyspark.sql.types import DecimalType
 
-TABLE_SCHEMAS = {
-    "sales": {
-        "sales_key": "long",
-        "order_id": "long",
-        "order_date_key": "int",
-        "ship_date_key": "int",
-        "product_key": "int",
-        "geography_key": "int",
-        "sales_channel_key": "int",
-        "order_priority_key": "int",
-        "units_sold": "int",
-        "unit_price": "decimal(18,2)",
-        "unit_cost": "decimal(18,2)",
-        "total_revenue": "decimal(18,2)",
-        "total_cost": "decimal(18,2)",
-        "total_profit": "decimal(18,2)",
-        "delivery_days": "int",
-        "unit_margin": "decimal(18,2)",
-        "profit_margin_pct": "decimal(18,4)",
-    },
-    "budget": {
-        "budget_key": "long",
-        "budget_month_key": "int",
-        "product_key": "int",
-        "budget_units": "long",
-        "budget_revenue": "decimal(18,2)",
-        "budget_cost": "decimal(18,2)",
-        "budget_profit": "decimal(18,2)",
-        "budget_profit_margin_pct": "decimal(18,4)",
-        "budget_version": "string",
-        "units_growth_factor": "decimal(6,4)",
-        "revenue_growth_factor": "decimal(6,4)",
-        "cost_growth_factor": "decimal(6,4)",
-        "budget_method": "string",
-    },
-    "date": {
-        "date_key": "int",
-        "full_date": "date",
-        "year": "int",
-        "quarter_number": "int",
-        "quarter_name": "string",
-        "month_number": "int",
-        "month_name": "string",
-        "month_short_name": "string",
-        "year_month": "string",
-        "week_number": "int",
-        "day_of_month": "int",
-        "day_of_week_number": "int",
-        "day_of_week_name": "string",
-        "is_weekend": "boolean",
-        "month_start_date": "date",
-        "month_end_date": "date",
-    },
-    "product": {
-        "product_key": "int",
-        "item_type": "string",
-        "product_name": "string",
-        "product_sort_order": "int",
-    },
-    "geography": {
-        "geography_key": "int",
-        "country": "string",
-        "region": "string",
-        "geography_name": "string",
-    },
-    "saleschannel": {
-        "sales_channel_key": "int",
-        "sales_channel": "string",
-        "sales_channel_name": "string",
-        "channel_sort_order": "int",
-    },
-    "orderpriority": {
-        "order_priority_key": "int",
-        "order_priority_code": "string",
-        "order_priority_name": "string",
-        "priority_sort_order": "int",
-    },
-}
+spark = SparkSession.builder.getOrCreate()
 
-EXPECTED_ROWS = {
-    "sales": 2_097_152,
-    "budget": 1_404,
-    "date": 3_956,
-    "product": 12,
-    "geography": 185,
-    "saleschannel": 2,
-    "orderpriority": 4,
-}
+# ============================================================
+# CONFIGURATION
+# ============================================================
 
-for table_name, column_types in TABLE_SCHEMAS.items():
-    source_table = f"dbo.{table_name}"
-    temporary_table = f"dbo.{table_name}_typed_tmp"
+SOURCE_PATH = "Files/raw/sales.parquet"
+TARGET_TABLE = "dbo.sales"
 
-    source_df = spark.table(source_table)
+EXPECTED_ROWS = 10_000_000
+EXPECTED_COLUMNS = 17
 
-    typed_df = source_df.select(
-        *[
-            F.col(column_name).cast(data_type).alias(column_name)
-            for column_name, data_type in column_types.items()
-        ]
+DECIMAL_MONEY = DecimalType(18, 2)
+DECIMAL_PERCENT = DecimalType(18, 4)
+
+# ============================================================
+# STEP 1 - VALIDATE ENVIRONMENT
+# ============================================================
+
+print("STEP 1: Validating environment")
+
+if spark.catalog.tableExists(TARGET_TABLE):
+    raise RuntimeError(
+        f"{TARGET_TABLE} already exists. "
+        "Existing data will not be overwritten."
     )
 
-    typed_df.write.format("delta").mode("overwrite").option(
-        "overwriteSchema", "true"
-    ).saveAsTable(temporary_table)
+# ============================================================
+# STEP 2 - READ SOURCE
+# ============================================================
 
-    spark.table(temporary_table).write.format("delta").mode(
-        "overwrite"
-    ).option(
-        "overwriteSchema", "true"
-    ).saveAsTable(source_table)
+print("STEP 2: Reading source Parquet")
 
-    spark.sql(f"DROP TABLE {temporary_table}")
+source_df = spark.read.parquet(SOURCE_PATH)
 
-print("DATA TYPE VALIDATION")
-print("=" * 80)
+required_columns = [
+    "sales_key",
+    "order_id",
+    "order_date_key",
+    "ship_date_key",
+    "product_key",
+    "geography_key",
+    "sales_channel_key",
+    "order_priority_key",
+    "units_sold",
+    "net_unit_price_usd",
+    "unit_cost_usd",
+    "net_revenue_usd",
+    "net_profit_usd",
+    "profit_margin_pct",
+    "delivery_days"
+]
 
-all_tests_passed = True
-
-for table_name, expected_rows in EXPECTED_ROWS.items():
-    dataframe = spark.table(f"dbo.{table_name}")
-    actual_rows = dataframe.count()
-    status = "PASS" if actual_rows == expected_rows else "FAIL"
-
-    all_tests_passed = all_tests_passed and status == "PASS"
-
-    print(
-        f"{status}: dbo.{table_name} | "
-        f"expected={expected_rows:,} | actual={actual_rows:,}"
-    )
-
-print("\nSALES SCHEMA")
-spark.table("dbo.sales").printSchema()
-
-print("\nBUDGET SCHEMA")
-spark.table("dbo.budget").printSchema()
-
-print("\nFINAL STATUS")
-print(
-    "VALIDATION STATUS: "
-    f"{'PASS' if all_tests_passed else 'FAIL'}"
+missing_columns = sorted(
+    set(required_columns) - set(source_df.columns)
 )
 
-if not all_tests_passed:
-    raise ValueError("Data type validation failed.")
+if missing_columns:
+    raise ValueError(
+        f"Missing source columns: {missing_columns}"
+    )
+
+source_count = source_df.count()
+
+print(f"Source rows: {source_count:,}")
+
+if source_count != EXPECTED_ROWS:
+    raise ValueError(
+        f"Expected {EXPECTED_ROWS:,} rows, "
+        f"found {source_count:,}"
+    )
+
+# ============================================================
+# STEP 3 - TRANSFORM DATA
+# ============================================================
+
+print("STEP 3: Transforming sales data")
+
+sales_df = source_df.select(
+
+    F.col("sales_key").cast("long").alias("sales_key"),
+
+    F.col("order_id").cast("long").alias("order_id"),
+
+    F.col("order_date_key")
+        .cast("int").alias("order_date_key"),
+
+    F.col("ship_date_key")
+        .cast("int").alias("ship_date_key"),
+
+    F.col("product_key")
+        .cast("int").alias("product_key"),
+
+    F.col("geography_key")
+        .cast("int").alias("geography_key"),
+
+    F.col("sales_channel_key")
+        .cast("int").alias("sales_channel_key"),
+
+    F.col("order_priority_key")
+        .cast("int").alias("order_priority_key"),
+
+    F.col("units_sold")
+        .cast("int").alias("units_sold"),
+
+    F.col("net_unit_price_usd")
+        .cast(DECIMAL_MONEY).alias("unit_price"),
+
+    F.col("unit_cost_usd")
+        .cast(DECIMAL_MONEY).alias("unit_cost"),
+
+    F.col("net_revenue_usd")
+        .cast(DECIMAL_MONEY).alias("total_revenue"),
+
+    (
+        F.col("net_revenue_usd")
+        - F.col("net_profit_usd")
+    ).cast(DECIMAL_MONEY).alias("total_cost"),
+
+    F.col("net_profit_usd")
+        .cast(DECIMAL_MONEY).alias("total_profit"),
+
+    F.col("delivery_days")
+        .cast("int").alias("delivery_days"),
+
+    (
+        F.col("net_unit_price_usd")
+        - F.col("unit_cost_usd")
+    ).cast(DECIMAL_MONEY).alias("unit_margin"),
+
+    F.col("profit_margin_pct")
+        .cast(DECIMAL_PERCENT).alias("profit_margin_pct")
+
+)
+
+# ============================================================
+# STEP 4 - VALIDATE TRANSFORMED DATA
+# ============================================================
+
+print("STEP 4: Validating transformed data")
+
+if len(sales_df.columns) != EXPECTED_COLUMNS:
+    raise ValueError(
+        "Unexpected number of target columns."
+    )
+
+null_checks = [
+    F.sum(
+        F.when(F.col(column).isNull(), 1).otherwise(0)
+    ).alias(column)
+    for column in sales_df.columns
+]
+
+null_results = sales_df.agg(*null_checks).first().asDict()
+
+print("Null counts:")
+for column, count in null_results.items():
+    print(f"{column}: {count}")
+
+# Validate required identifiers and financial measures.
+critical_columns = [
+    "sales_key",
+    "order_id",
+    "product_key",
+    "units_sold",
+    "unit_price",
+    "unit_cost",
+    "total_revenue",
+    "total_cost",
+    "total_profit"
+]
+
+invalid_columns = [
+    column
+    for column in critical_columns
+    if null_results[column] > 0
+]
+
+if invalid_columns:
+    raise ValueError(
+        f"Null values in critical columns: {invalid_columns}"
+    )
+
+# ============================================================
+# STEP 5 - CREATE DELTA TABLE
+# ============================================================
+
+print("STEP 5: Creating Delta table")
+
+spark.sql("CREATE SCHEMA IF NOT EXISTS dbo")
+
+sales_df.write \
+    .format("delta") \
+    .mode("errorifexists") \
+    .saveAsTable(TARGET_TABLE)
+
+# ============================================================
+# STEP 6 - VERIFY DELTA TABLE
+# ============================================================
+
+print("STEP 6: Verifying Delta table")
+
+result_df = spark.table(TARGET_TABLE)
+
+actual_rows = result_df.count()
+actual_columns = len(result_df.columns)
+
+if actual_rows != EXPECTED_ROWS:
+    raise RuntimeError(
+        f"Row count mismatch: {actual_rows:,}"
+    )
+
+if actual_columns != EXPECTED_COLUMNS:
+    raise RuntimeError(
+        f"Column count mismatch: {actual_columns}"
+    )
+
+print("=" * 60)
+print("SALES DELTA TABLE CREATED SUCCESSFULLY")
+print("=" * 60)
+
+print(f"Table: {TARGET_TABLE}")
+print(f"Rows: {actual_rows:,}")
+print(f"Columns: {actual_columns}")
+print("Format: Delta")
+print("Status: PASS")
+
+result_df.printSchema()
 
 # METADATA ********************
 

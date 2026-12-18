@@ -40,6 +40,51 @@ table saleschannel
 
 		annotation SummarizationSetBy = Automatic
 
+	column channel_fee_pct
+		dataType: string
+		lineageTag: 46ff1679-858c-404d-a862-72cc74f6a522
+		sourceLineageTag: channel_fee_pct
+		summarizeBy: none
+		sourceColumn: channel_fee_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_type
+		dataType: string
+		lineageTag: 0033a62c-3391-48c2-8985-88ff4d714a30
+		sourceLineageTag: channel_type
+		summarizeBy: none
+		sourceColumn: channel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_3ds_auth
+		dataType: string
+		lineageTag: c61dfdcf-e6dc-4ca6-80ac-a0dbb66ce7a8
+		sourceLineageTag: requires_3ds_auth
+		summarizeBy: none
+		sourceColumn: requires_3ds_auth
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_conversion_rate
+		dataType: string
+		lineageTag: c36d7360-291c-4e6d-a715-62ecc99eefa7
+		sourceLineageTag: avg_conversion_rate
+		summarizeBy: none
+		sourceColumn: avg_conversion_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column support_tier
+		dataType: string
+		lineageTag: 3d49ade3-421b-44a2-8d2d-a95b571e2245
+		sourceLineageTag: support_tier
+		summarizeBy: none
+		sourceColumn: support_tier
+
+		annotation SummarizationSetBy = Automatic
+
 	partition saleschannel = entity
 		mode: directLake
 		source

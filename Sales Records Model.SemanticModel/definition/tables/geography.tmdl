@@ -39,6 +39,132 @@ table geography
 
 		annotation SummarizationSetBy = Automatic
 
+	column iso_code_2
+		dataType: string
+		lineageTag: e2e79a0f-371b-4ccc-9e69-98cc1924bcf1
+		sourceLineageTag: iso_code_2
+		summarizeBy: none
+		sourceColumn: iso_code_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_code_3
+		dataType: string
+		lineageTag: d3d4daa2-c76b-4c35-abf0-fe1f99c03bf2
+		sourceLineageTag: iso_code_3
+		summarizeBy: none
+		sourceColumn: iso_code_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column subregion
+		dataType: string
+		lineageTag: a62ec754-d1a7-4a3b-b01b-d541ebae9123
+		sourceLineageTag: subregion
+		summarizeBy: none
+		sourceColumn: subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_weight
+		dataType: string
+		lineageTag: de113a03-7d23-46e1-8fe1-8cbad8c2fae4
+		sourceLineageTag: market_weight
+		summarizeBy: none
+		sourceColumn: market_weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column regional_price_index
+		dataType: string
+		lineageTag: 74032fb9-978d-4ae1-abb1-2bf35d9ddab2
+		sourceLineageTag: regional_price_index
+		summarizeBy: none
+		sourceColumn: regional_price_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_transit_days
+		dataType: string
+		lineageTag: cd1cd893-94a7-4df1-9af6-de8a2e5aec69
+		sourceLineageTag: base_transit_days
+		summarizeBy: none
+		sourceColumn: base_transit_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column vat_rate
+		dataType: string
+		lineageTag: 54c3e0f5-6c2f-4e2b-8d6e-3f0b119f0577
+		sourceLineageTag: vat_rate
+		summarizeBy: none
+		sourceColumn: vat_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_currency
+		dataType: string
+		lineageTag: cf14cbae-a0c6-4783-9fc4-a93e4b042708
+		sourceLineageTag: local_currency
+		summarizeBy: none
+		sourceColumn: local_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_rate_to_usd
+		dataType: string
+		lineageTag: 0fcb091f-02b0-4689-b27c-825e343aaf7c
+		sourceLineageTag: fx_rate_to_usd
+		summarizeBy: none
+		sourceColumn: fx_rate_to_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column timezone_utc_offset
+		dataType: string
+		lineageTag: 9867e2c9-51b5-43b1-9510-9dd330bde1b7
+		sourceLineageTag: timezone_utc_offset
+		summarizeBy: none
+		sourceColumn: timezone_utc_offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdpr_regulated
+		dataType: string
+		lineageTag: 65f6ec2d-85ea-49ab-9029-e9c06eff6fa2
+		sourceLineageTag: gdpr_regulated
+		summarizeBy: none
+		sourceColumn: gdpr_regulated
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_residency_zone
+		dataType: string
+		lineageTag: 612b4cc9-8a8d-4fbc-890d-90722beddc71
+		sourceLineageTag: data_residency_zone
+		summarizeBy: none
+		sourceColumn: data_residency_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column economic_tier
+		dataType: string
+		lineageTag: a084d3c3-a78b-4d16-a2d1-83d9234617d1
+		sourceLineageTag: economic_tier
+		summarizeBy: none
+		sourceColumn: economic_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_prefix
+		dataType: string
+		lineageTag: 259ae533-2693-4ea4-8987-5ba2d60c7607
+		sourceLineageTag: phone_prefix
+		summarizeBy: none
+		sourceColumn: phone_prefix
+
+		annotation SummarizationSetBy = Automatic
+
 	partition geography = entity
 		mode: directLake
 		source

@@ -296,51 +296,6 @@
           }
         }
       }
-    },
-    {
-      "id": "ce3b926b-a962-4f8b-afc2-ad22ed899f26",
-      "properties": {
-        "source": {
-          "datasetSettings": {
-            "location": {
-              "type": "SharePointOnlineFileLocation",
-              "fileName": "sales.csv",
-              "folderPath": "Documents/sales-records"
-            },
-            "columnDelimiter": ",",
-            "rowDelimiter": "\n",
-            "escapeChar": "\\",
-            "firstRowAsHeader": true,
-            "multiline": true,
-            "quoteChar": "\""
-          },
-          "storeSettings": {
-            "recursive": true,
-            "enablePartitionDiscovery": false
-          },
-          "formatSettings": {}
-        },
-        "destination": {
-          "partitionOption": "None",
-          "writeBehavior": "Overwrite",
-          "datasetSettings": {
-            "schema": "dbo",
-            "table": "sales"
-          },
-          "applyVOrder": false,
-          "enableTimestampNtz": false
-        },
-        "enableStaging": false,
-        "translator": {
-          "type": "TabularTranslator"
-        },
-        "typeConversionSettings": {
-          "typeConversion": {
-            "allowDataTruncation": true,
-            "treatBooleanAsNumber": false
-          }
-        }
-      }
     }
   ]
 }

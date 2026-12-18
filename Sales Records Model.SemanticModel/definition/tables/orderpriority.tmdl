@@ -40,6 +40,42 @@ table orderpriority
 
 		annotation SummarizationSetBy = Automatic
 
+	column shipping_multiplier
+		dataType: string
+		lineageTag: 682bbbd9-3a91-4e68-978d-15c4f651a36b
+		sourceLineageTag: shipping_multiplier
+		summarizeBy: none
+		sourceColumn: shipping_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_handling_days
+		dataType: string
+		lineageTag: eebfeb19-567d-4a81-a46e-f26b4724bef4
+		sourceLineageTag: max_handling_days
+		summarizeBy: none
+		sourceColumn: max_handling_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_delivery_days
+		dataType: string
+		lineageTag: 240c5259-9f01-4f14-85a3-6664ff444e52
+		sourceLineageTag: sla_delivery_days
+		summarizeBy: none
+		sourceColumn: sla_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column escalation_required
+		dataType: string
+		lineageTag: ef879195-b54d-4cfd-8ce1-6f1daaa70d9e
+		sourceLineageTag: escalation_required
+		summarizeBy: none
+		sourceColumn: escalation_required
+
+		annotation SummarizationSetBy = Automatic
+
 	partition orderpriority = entity
 		mode: directLake
 		source

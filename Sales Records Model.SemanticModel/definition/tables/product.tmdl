@@ -40,6 +40,186 @@ table product
 
 		annotation SummarizationSetBy = Automatic
 
+	column sku_code
+		dataType: string
+		lineageTag: e7a4dfdd-d560-4b6a-9fb9-294bdddf0601
+		sourceLineageTag: sku_code
+		summarizeBy: none
+		sourceColumn: sku_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: d41295ee-0752-4d58-8a20-819eb38e1ae0
+		sourceLineageTag: subcategory
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: bdaedd1e-20d4-4873-b62d-aa6901668b51
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_tier
+		dataType: string
+		lineageTag: 17c84834-0232-4d1c-9d2c-a63cc3e5f368
+		sourceLineageTag: price_tier
+		summarizeBy: none
+		sourceColumn: price_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_unit_price_usd
+		dataType: string
+		lineageTag: 38a8aa8d-91d1-444d-b955-2e421717748d
+		sourceLineageTag: base_unit_price_usd
+		summarizeBy: none
+		sourceColumn: base_unit_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_unit_cost_usd
+		dataType: string
+		lineageTag: 13708392-e583-40f7-a51a-f10bf5ea93e7
+		sourceLineageTag: base_unit_cost_usd
+		summarizeBy: none
+		sourceColumn: base_unit_cost_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_weight_kg
+		dataType: string
+		lineageTag: 78bfcad9-3b79-4066-9cfa-2db300e301c6
+		sourceLineageTag: unit_weight_kg
+		summarizeBy: none
+		sourceColumn: unit_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: aadd1367-f4c4-453d-80f5-d430c727f907
+		sourceLineageTag: supplier_id
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: c48d4a20-9dea-4a9e-96b8-db547d3d0f23
+		sourceLineageTag: supplier_name
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_origin
+		dataType: string
+		lineageTag: 8ea7b9d9-0e66-41de-ac40-cba88a700f5f
+		sourceLineageTag: country_of_origin
+		summarizeBy: none
+		sourceColumn: country_of_origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_perishable
+		dataType: string
+		lineageTag: cece490e-cd41-4e0f-983b-76bc5cf3d4ad
+		sourceLineageTag: is_perishable
+		summarizeBy: none
+		sourceColumn: is_perishable
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_life_days
+		dataType: string
+		lineageTag: 3beebfa2-b6d1-43cc-b659-ef17100438f8
+		sourceLineageTag: shelf_life_days
+		summarizeBy: none
+		sourceColumn: shelf_life_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column fragility_rating
+		dataType: string
+		lineageTag: 97a7044f-8e62-4ec1-a226-c30c909de205
+		sourceLineageTag: fragility_rating
+		summarizeBy: none
+		sourceColumn: fragility_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_point_units
+		dataType: string
+		lineageTag: bb08ce40-35fe-4fbb-b20b-6442f2caacb4
+		sourceLineageTag: reorder_point_units
+		summarizeBy: none
+		sourceColumn: reorder_point_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_days
+		dataType: string
+		lineageTag: 2ddea30b-1020-4122-9f78-f6670d875ce7
+		sourceLineageTag: lead_time_days
+		summarizeBy: none
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_category
+		dataType: string
+		lineageTag: 5d3928ad-2640-4f16-bbe4-2817637dae41
+		sourceLineageTag: tax_category
+		summarizeBy: none
+		sourceColumn: tax_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: string
+		lineageTag: c5a2bafa-2d0e-4dc0-9b81-ceec27bf2c6c
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_year
+		dataType: string
+		lineageTag: adf45f26-3947-4eee-928d-c116a28506a2
+		sourceLineageTag: launch_year
+		summarizeBy: none
+		sourceColumn: launch_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sustainability_score
+		dataType: string
+		lineageTag: c49c10df-9eaa-42c3-900d-c9418e499dea
+		sourceLineageTag: sustainability_score
+		summarizeBy: none
+		sourceColumn: sustainability_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description
+		dataType: string
+		lineageTag: abbdf6d0-c17f-4ec2-bede-0af30cb558f5
+		sourceLineageTag: product_description
+		summarizeBy: none
+		sourceColumn: product_description
+
+		annotation SummarizationSetBy = Automatic
+
 	partition product = entity
 		mode: directLake
 		source
