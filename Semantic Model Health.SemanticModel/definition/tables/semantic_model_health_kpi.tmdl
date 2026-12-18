@@ -30,7 +30,8 @@ table semantic_model_health_kpi
 		formatString: #,0
 		lineageTag: 76848520-a929-4be1-b249-a0525a47afef
 
-	measure 'KPI Total Model Rows' = FORMAT(CALCULATE(MAX('semantic_model_health_kpi'[kpi_value]), 'semantic_model_health_kpi'[kpi_name] = "Total Model Rows"), "#,0")
+	measure 'KPI Total Model Rows' = CALCULATE(MAX('semantic_model_health_kpi'[kpi_value]), 'semantic_model_health_kpi'[kpi_name] = "Total Model Rows")
+		formatString: #,0
 		lineageTag: 63088ae0-65c1-4c3c-aef8-8a1507f04209
 
 	measure 'KPI Documentation Completeness' = CALCULATE(MAX('semantic_model_health_kpi'[kpi_value]), 'semantic_model_health_kpi'[kpi_name] = "Documentation Completeness")

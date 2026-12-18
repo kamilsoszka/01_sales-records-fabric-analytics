@@ -3,11 +3,12 @@ table geography
 	sourceLineageTag: [dbo].[geography]
 
 	column geography_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 4bfa60ad-fe74-4d25-82cd-8085375a3255
 		sourceLineageTag: geography_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: geography_key
 
 		annotation SummarizationSetBy = Automatic
@@ -67,7 +68,8 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column market_weight
-		dataType: string
+		dataType: double
+		formatString: 0.0000
 		lineageTag: de113a03-7d23-46e1-8fe1-8cbad8c2fae4
 		sourceLineageTag: market_weight
 		summarizeBy: none
@@ -76,7 +78,8 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column regional_price_index
-		dataType: string
+		dataType: double
+		formatString: 0.0000
 		lineageTag: 74032fb9-978d-4ae1-abb1-2bf35d9ddab2
 		sourceLineageTag: regional_price_index
 		summarizeBy: none
@@ -85,7 +88,8 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column base_transit_days
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: cd1cd893-94a7-4df1-9af6-de8a2e5aec69
 		sourceLineageTag: base_transit_days
 		summarizeBy: none
@@ -94,7 +98,8 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column vat_rate
-		dataType: string
+		dataType: double
+		formatString: 0.00%
 		lineageTag: 54c3e0f5-6c2f-4e2b-8d6e-3f0b119f0577
 		sourceLineageTag: vat_rate
 		summarizeBy: none
@@ -112,7 +117,8 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column fx_rate_to_usd
-		dataType: string
+		dataType: double
+		formatString: 0.0000
 		lineageTag: 0fcb091f-02b0-4689-b27c-825e343aaf7c
 		sourceLineageTag: fx_rate_to_usd
 		summarizeBy: none
@@ -121,7 +127,8 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column timezone_utc_offset
-		dataType: string
+		dataType: double
+		formatString: 0.0
 		lineageTag: 9867e2c9-51b5-43b1-9510-9dd330bde1b7
 		sourceLineageTag: timezone_utc_offset
 		summarizeBy: none
@@ -130,7 +137,7 @@ table geography
 		annotation SummarizationSetBy = Automatic
 
 	column gdpr_regulated
-		dataType: string
+		dataType: boolean
 		lineageTag: 65f6ec2d-85ea-49ab-9029-e9c06eff6fa2
 		sourceLineageTag: gdpr_regulated
 		summarizeBy: none

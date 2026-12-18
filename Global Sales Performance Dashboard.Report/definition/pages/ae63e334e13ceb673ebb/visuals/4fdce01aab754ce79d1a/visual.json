@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4fdce01aab754ce79d1a",
   "position": {
-    "x": 12.676317870774733,
-    "y": 136.27041711082839,
+    "x": 13,
+    "y": 136,
     "z": 0,
     "height": 570,
     "width": 1250,
@@ -448,7 +448,7 @@
                 "Entity": "date"
               }
             },
-            "Property": "month_start_date"
+            "Property": "year_month"
           }
         },
         "type": "Advanced",

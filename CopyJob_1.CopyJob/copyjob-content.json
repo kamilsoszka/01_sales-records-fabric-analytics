@@ -57,7 +57,7 @@
             "schema": "dbo",
             "table": "product"
           },
-          "applyVOrder": false,
+          "applyVOrder": true,
           "enableTimestampNtz": false
         },
         "enableStaging": false,
@@ -66,7 +66,7 @@
         },
         "typeConversionSettings": {
           "typeConversion": {
-            "allowDataTruncation": true,
+            "allowDataTruncation": false,
             "treatBooleanAsNumber": false
           }
         }
@@ -102,7 +102,7 @@
             "schema": "dbo",
             "table": "orderpriority"
           },
-          "applyVOrder": false,
+          "applyVOrder": true,
           "enableTimestampNtz": false
         },
         "enableStaging": false,
@@ -111,7 +111,7 @@
         },
         "typeConversionSettings": {
           "typeConversion": {
-            "allowDataTruncation": true,
+            "allowDataTruncation": false,
             "treatBooleanAsNumber": false
           }
         }
@@ -147,7 +147,7 @@
             "schema": "dbo",
             "table": "geography"
           },
-          "applyVOrder": false,
+          "applyVOrder": true,
           "enableTimestampNtz": false
         },
         "enableStaging": false,
@@ -156,7 +156,7 @@
         },
         "typeConversionSettings": {
           "typeConversion": {
-            "allowDataTruncation": true,
+            "allowDataTruncation": false,
             "treatBooleanAsNumber": false
           }
         }
@@ -192,7 +192,7 @@
             "schema": "dbo",
             "table": "saleschannel"
           },
-          "applyVOrder": false,
+          "applyVOrder": true,
           "enableTimestampNtz": false
         },
         "enableStaging": false,
@@ -201,7 +201,7 @@
         },
         "typeConversionSettings": {
           "typeConversion": {
-            "allowDataTruncation": true,
+            "allowDataTruncation": false,
             "treatBooleanAsNumber": false
           }
         }
@@ -237,7 +237,7 @@
             "schema": "dbo",
             "table": "date"
           },
-          "applyVOrder": false,
+          "applyVOrder": true,
           "enableTimestampNtz": false
         },
         "enableStaging": false,
@@ -246,7 +246,7 @@
         },
         "typeConversionSettings": {
           "typeConversion": {
-            "allowDataTruncation": true,
+            "allowDataTruncation": false,
             "treatBooleanAsNumber": false
           }
         }
@@ -282,7 +282,7 @@
             "schema": "dbo",
             "table": "budget"
           },
-          "applyVOrder": false,
+          "applyVOrder": true,
           "enableTimestampNtz": false
         },
         "enableStaging": false,
@@ -291,7 +291,7 @@
         },
         "typeConversionSettings": {
           "typeConversion": {
-            "allowDataTruncation": true,
+            "allowDataTruncation": false,
             "treatBooleanAsNumber": false
           }
         }

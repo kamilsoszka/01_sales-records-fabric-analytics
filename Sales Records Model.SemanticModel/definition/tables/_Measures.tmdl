@@ -18,9 +18,9 @@ table _Measures
 
 	measure 'Profit Margin %' =
 			DIVIDE(
-						SUM('sales'[total_profit]),
-						SUM('sales'[total_revenue])
-					)
+				[Total Profit],
+				[Total Revenue]
+			)
 		formatString: 0.00%
 		displayFolder: Sales
 		lineageTag: cf105cfb-6dc3-48f9-990c-c81ca9e57e41
@@ -37,9 +37,9 @@ table _Measures
 
 	measure 'Average Order Value' =
 			DIVIDE(
-						SUM('sales'[total_revenue]),
-						DISTINCTCOUNT('sales'[order_id])
-					)
+				[Total Revenue],
+				[Order Count]
+			)
 		formatString: #,0.00
 		displayFolder: Sales
 		lineageTag: 44fe5996-605f-4d22-a3e8-4d62f3909857
@@ -51,84 +51,155 @@ table _Measures
 
 	measure 'Revenue by Ship Date' =
 			CALCULATE(
-						SUM('sales'[total_revenue]),
-						USERELATIONSHIP(
-							'sales'[ship_date_key],
-							'date'[date_key]
-						)
-					)
+				[Total Revenue],
+				USERELATIONSHIP(
+					'sales'[ship_date_key],
+					'date'[date_key]
+				)
+			)
 		formatString: #,0.00
 		displayFolder: Sales\Shipping
 		lineageTag: 7360d6d9-c315-40fe-acc8-37bf8cb2a9c4
 
-	measure 'Budget Revenue' = SUM('budget'[budget_revenue])
+	measure 'Selected Budget Version' = SELECTEDVALUE('budget'[budget_version], "Original")
+		isHidden
+		displayFolder: Technical
+		lineageTag: 9f469952-f92f-4e64-b853-28cf3e5f87d0
+
+	measure 'Budget Revenue' =
+			VAR TargetVersion = [Selected Budget Version]
+			RETURN
+				IF(
+					[Budget Context OK],
+					CALCULATE(
+						SUM('budget'[budget_revenue_usd]),
+						'budget'[budget_version] = TargetVersion
+					)
+				)
 		formatString: #,0.00
 		displayFolder: Budget
 		lineageTag: 893cebc5-b004-42cc-a921-e1a50f9dbf3a
 
-	measure 'Budget Cost' = SUM('budget'[budget_cost])
+	measure 'Budget Cost' =
+			VAR TargetVersion = [Selected Budget Version]
+			RETURN
+				IF(
+					[Budget Context OK],
+					CALCULATE(
+						SUM('budget'[budget_cost_usd]),
+						'budget'[budget_version] = TargetVersion
+					)
+				)
 		formatString: #,0.00
 		displayFolder: Budget
 		lineageTag: d84be886-0556-485e-b481-f84d0c024ec9
 
-	measure 'Budget Profit' = SUM('budget'[budget_profit])
+	measure 'Budget Profit' =
+			VAR TargetVersion = [Selected Budget Version]
+			RETURN
+				IF(
+					[Budget Context OK],
+					CALCULATE(
+						SUM('budget'[budget_profit_usd]),
+						'budget'[budget_version] = TargetVersion
+					)
+				)
 		formatString: #,0.00
 		displayFolder: Budget
 		lineageTag: 6157821a-11d1-407d-b70f-5cdb40d7d761
 
-	measure 'Budget Units' = SUM('budget'[budget_units])
+	measure 'Budget Net Profit' =
+			VAR TargetVersion = [Selected Budget Version]
+			RETURN
+				IF(
+					[Budget Context OK],
+					CALCULATE(
+						SUM('budget'[budget_net_profit_usd]),
+						'budget'[budget_version] = TargetVersion
+					)
+				)
+		formatString: #,0.00
+		displayFolder: Budget
+		lineageTag: b22c6e18-5fd1-4053-8a6d-b47a74fc1d5c
+
+	measure 'Budget Tax' =
+			VAR TargetVersion = [Selected Budget Version]
+			RETURN
+				IF(
+					[Budget Context OK],
+					CALCULATE(
+						SUM('budget'[budget_tax_usd]),
+						'budget'[budget_version] = TargetVersion
+					)
+				)
+		formatString: #,0.00
+		displayFolder: Budget
+		lineageTag: 35e8625b-9788-49a7-83f2-2d0f78087621
+
+	measure 'Budget Units' =
+			VAR TargetVersion = [Selected Budget Version]
+			RETURN
+				IF(
+					[Budget Context OK],
+					CALCULATE(
+						SUM('budget'[budget_units]),
+						'budget'[budget_version] = TargetVersion
+					)
+				)
 		formatString: #,0
 		displayFolder: Budget
 		lineageTag: b4eb8302-9e77-43a2-b8da-bcf94bdbf052
 
 	measure 'Revenue Variance' =
-			SUM('sales'[total_revenue])
-					- SUM('budget'[budget_revenue])
+			VAR ActualValue = [Total Revenue]
+			VAR TargetValue = [Budget Revenue]
+			RETURN
+				IF(NOT ISBLANK(TargetValue), ActualValue - TargetValue)
 		formatString: #,0.00;-#,0.00;0.00
 		displayFolder: Variance
 		lineageTag: db6f5d62-705e-401e-877f-a491e0df8f58
 
 	measure 'Revenue Variance %' =
 			DIVIDE(
-						SUM('sales'[total_revenue])
-						- SUM('budget'[budget_revenue]),
-						SUM('budget'[budget_revenue])
-					)
+				[Revenue Variance],
+				[Budget Revenue]
+			)
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Variance
 		lineageTag: e94e5f7c-f97d-42be-bad1-fc4c7f11c52e
 
 	measure 'Profit Variance' =
-			SUM('sales'[total_profit])
-					- SUM('budget'[budget_profit])
+			VAR ActualValue = [Total Profit]
+			VAR TargetValue = [Budget Profit]
+			RETURN
+				IF(NOT ISBLANK(TargetValue), ActualValue - TargetValue)
 		formatString: #,0.00;-#,0.00;0.00
 		displayFolder: Variance
 		lineageTag: 1787bbca-2e34-4d26-ab63-125a39d167fc
 
 	measure 'Profit Variance %' =
 			DIVIDE(
-						SUM('sales'[total_profit])
-						- SUM('budget'[budget_profit]),
-						SUM('budget'[budget_profit])
-					)
+				[Profit Variance],
+				[Budget Profit]
+			)
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Variance
 		lineageTag: 4c0693c5-5580-4a3f-ad71-f4c9930ae9d1
 
 	measure 'Revenue Budget Attainment %' =
 			DIVIDE(
-						SUM('sales'[total_revenue]),
-						SUM('budget'[budget_revenue])
-					)
+				[Total Revenue],
+				[Budget Revenue]
+			)
 		formatString: 0.00%
 		displayFolder: Variance
 		lineageTag: ee6ea9f7-2213-46bc-bef7-880b1c46b94f
 
 	measure 'Profit Budget Attainment %' =
 			DIVIDE(
-						SUM('sales'[total_profit]),
-						SUM('budget'[budget_profit])
-					)
+				[Total Profit],
+				[Budget Profit]
+			)
 		formatString: 0.00%
 		displayFolder: Variance
 		lineageTag: 755241ac-e2d3-4dfd-b7df-78269e9875d4
@@ -143,28 +214,23 @@ table _Measures
 		lineageTag: 7f5f96ad-b39b-4fbe-ae80-74dc10d09fba
 
 	measure 'Profit Margin Variance pp' =
-			[Profit Margin %]
-				- [Budget Profit Margin %]
+			VAR TargetMargin = [Budget Profit Margin %]
+			RETURN
+				IF(NOT ISBLANK(TargetMargin), [Profit Margin %] - TargetMargin)
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: KPI\Margin
 		lineageTag: da4e084e-314e-4c1a-b8d7-3425b80ae82c
 
 	measure 'Revenue KPI Status' =
-			VAR ActualValue =
-				[Total Revenue]
-			VAR TargetValue =
-				[Budget Revenue]
-			VAR Attainment =
-				DIVIDE(
-					ActualValue,
-					TargetValue
-				)
+			VAR ActualValue = [Total Revenue]
+			VAR TargetValue = [Budget Revenue]
+			VAR Attainment = DIVIDE(ActualValue, TargetValue)
 			RETURN
 				SWITCH(
 					TRUE(),
 					ISBLANK(ActualValue) || ISBLANK(TargetValue), BLANK(),
-					Attainment >= 1, 1,
-					Attainment >= 0.95, 0,
+					Attainment >= [KPI Attainment Target], 1,
+					Attainment >= [KPI Attainment Warning], 0,
 					-1
 				)
 		formatString: 0
@@ -172,21 +238,15 @@ table _Measures
 		lineageTag: 43cfd72a-9f6f-4eb1-ba73-950259374e0f
 
 	measure 'Profit KPI Status' =
-			VAR ActualValue =
-				[Total Profit]
-			VAR TargetValue =
-				[Budget Profit]
-			VAR Attainment =
-				DIVIDE(
-					ActualValue,
-					TargetValue
-				)
+			VAR ActualValue = [Total Profit]
+			VAR TargetValue = [Budget Profit]
+			VAR Attainment = DIVIDE(ActualValue, TargetValue)
 			RETURN
 				SWITCH(
 					TRUE(),
 					ISBLANK(ActualValue) || ISBLANK(TargetValue), BLANK(),
-					Attainment >= 1, 1,
-					Attainment >= 0.95, 0,
+					Attainment >= [KPI Attainment Target], 1,
+					Attainment >= [KPI Attainment Warning], 0,
 					-1
 				)
 		formatString: 0
@@ -194,28 +254,20 @@ table _Measures
 		lineageTag: 706692f4-ed34-4b1e-a18f-31e63344517a
 
 	measure 'Margin KPI Status' =
-			VAR ActualValue =
-				[Profit Margin %]
-			VAR TargetValue =
-				[Budget Profit Margin %]
-			VAR Difference =
-				ActualValue - TargetValue
+			VAR ActualValue = [Profit Margin %]
+			VAR TargetValue = [Budget Profit Margin %]
+			VAR Difference = ActualValue - TargetValue
 			RETURN
 				SWITCH(
 					TRUE(),
 					ISBLANK(ActualValue) || ISBLANK(TargetValue), BLANK(),
-					Difference > 0.001, 1,
-					Difference < -0.001, -1,
+					Difference > [KPI Margin Tolerance pp], 1,
+					Difference < -[KPI Margin Tolerance pp], -1,
 					0
 				)
 		formatString: 0
 		displayFolder: KPI\Status
 		lineageTag: e99b7570-a2d8-470c-895a-0c98f6705416
-
-	measure 'Selected Metric' = BLANK ()
-		isHidden
-		displayFolder: Technical
-		lineageTag: 0e739911-3755-40ef-8720-f032052ca6ac
 
 	measure 'KPI Attainment Target' = 1
 		formatString: 0.00
@@ -237,23 +289,23 @@ table _Measures
 
 	measure 'Budget Context OK' =
 			NOT (
-			    ISCROSSFILTERED ( 'geography' )
-			        || ISCROSSFILTERED ( 'saleschannel' )
-			        || ISCROSSFILTERED ( 'orderpriority' )
+				ISCROSSFILTERED('geography')
+					|| ISCROSSFILTERED('saleschannel')
+					|| ISCROSSFILTERED('orderpriority')
 			)
 		isHidden
 		displayFolder: Technical
 		lineageTag: 7747bbcf-d969-4b94-b03b-05882770985d
 
-	measure 'Revenue KPI Color' = SWITCH ( [Revenue KPI Status], 1, "#1E8E3E", 0, "#F9AB00", -1, "#D93025", "#9AA0A6" )
+	measure 'Revenue KPI Color' = SWITCH([Revenue KPI Status], 1, "#1E8E3E", 0, "#F9AB00", -1, "#D93025", "#9AA0A6")
 		displayFolder: KPI
 		lineageTag: 5d027a35-36fb-4373-93de-db25dcc1e0cb
 
-	measure 'Profit KPI Color' = SWITCH ( [Profit KPI Status], 1, "#1E8E3E", 0, "#F9AB00", -1, "#D93025", "#9AA0A6" )
+	measure 'Profit KPI Color' = SWITCH([Profit KPI Status], 1, "#1E8E3E", 0, "#F9AB00", -1, "#D93025", "#9AA0A6")
 		displayFolder: KPI
 		lineageTag: ed1126fc-19c0-43aa-aedd-f8c8d857cf5d
 
-	measure 'Margin KPI Color' = SWITCH ( [Margin KPI Status], 1, "#1E8E3E", 0, "#F9AB00", -1, "#D93025", "#9AA0A6" )
+	measure 'Margin KPI Color' = SWITCH([Margin KPI Status], 1, "#1E8E3E", 0, "#F9AB00", -1, "#D93025", "#9AA0A6")
 		displayFolder: KPI
 		lineageTag: dffd39c6-9b53-4d91-a756-7bc818298e30
 
@@ -268,4 +320,3 @@ table _Measures
 	partition _Measures = calculated
 		mode: import
 		source = ROW("MeasureContainer", "Measures")
-

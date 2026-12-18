@@ -3,100 +3,110 @@ table sales
 	sourceLineageTag: [dbo].[sales]
 
 	column sales_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 25f37255-fd6e-469f-837e-e256c10e3e88
 		sourceLineageTag: sales_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: sales_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column order_id
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 412fb814-f98d-4663-a285-3ba998cf9b70
 		sourceLineageTag: order_id
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_id
 
 		annotation SummarizationSetBy = Automatic
 
 	column order_date_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 9d03e306-d743-4f4d-bef6-10d071d6c218
 		sourceLineageTag: order_date_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_date_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column ship_date_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 407c9da8-2343-4456-ae56-f5d4640f5606
 		sourceLineageTag: ship_date_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ship_date_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column product_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: d3580f94-74a5-4d6e-8aa8-86bb2c078c84
 		sourceLineageTag: product_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: product_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column geography_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: e9fc2249-479c-43bf-9834-a0ee6d56658d
 		sourceLineageTag: geography_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: geography_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column sales_channel_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 3b41310c-e1fd-44f0-9e85-dd5a33931b0c
 		sourceLineageTag: sales_channel_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: sales_channel_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column order_priority_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 72909dcf-5468-4ba6-9971-43efde4e0d8f
 		sourceLineageTag: order_priority_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_priority_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column units_sold
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 51ae7aa9-9523-4a43-8670-785e6dd26784
 		sourceLineageTag: units_sold
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: units_sold
 
 		annotation SummarizationSetBy = Automatic
 
 	column unit_price
+		isHidden
 		dataType: double
 		lineageTag: 80808f2d-d2eb-4468-a3e7-56bc8b389db0
 		sourceLineageTag: unit_price
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unit_price
 
 		annotation SummarizationSetBy = Automatic
@@ -104,10 +114,11 @@ table sales
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column unit_cost
+		isHidden
 		dataType: double
 		lineageTag: eb2acbab-322e-4da1-b954-ec281c28b13e
 		sourceLineageTag: unit_cost
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unit_cost
 
 		annotation SummarizationSetBy = Automatic
@@ -115,10 +126,11 @@ table sales
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column total_revenue
+		isHidden
 		dataType: double
 		lineageTag: 5a1cc9c2-964a-4e87-838c-3d883ac8fcb5
 		sourceLineageTag: total_revenue
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: total_revenue
 
 		annotation SummarizationSetBy = Automatic
@@ -126,10 +138,11 @@ table sales
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column total_cost
+		isHidden
 		dataType: double
 		lineageTag: 6ba957c5-932e-46bf-ae49-65c84102824a
 		sourceLineageTag: total_cost
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: total_cost
 
 		annotation SummarizationSetBy = Automatic
@@ -137,10 +150,11 @@ table sales
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column total_profit
+		isHidden
 		dataType: double
 		lineageTag: d3a7622d-7ca9-44ff-85d2-7f719a6ded5c
 		sourceLineageTag: total_profit
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: total_profit
 
 		annotation SummarizationSetBy = Automatic
@@ -148,20 +162,22 @@ table sales
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column delivery_days
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: b206258c-3ffe-4884-9141-721f21677a8e
 		sourceLineageTag: delivery_days
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: delivery_days
 
 		annotation SummarizationSetBy = Automatic
 
 	column unit_margin
+		isHidden
 		dataType: double
 		lineageTag: f6f0acf5-bda8-46bc-a71e-cc4eccabd74c
 		sourceLineageTag: unit_margin
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unit_margin
 
 		annotation SummarizationSetBy = Automatic
@@ -169,16 +185,16 @@ table sales
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column profit_margin_pct
+		isHidden
 		dataType: decimal
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: 0.00
 		lineageTag: c11efd79-0742-4ce1-95dd-e2c26196eb40
 		sourceLineageTag: profit_margin_pct
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: profit_margin_pct
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	partition sales = entity
 		mode: directLake

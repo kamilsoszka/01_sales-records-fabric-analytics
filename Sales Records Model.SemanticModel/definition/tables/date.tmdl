@@ -1,9 +1,11 @@
 table date
 	lineageTag: e37e6207-a6db-4735-8991-4fdb2d1a30f1
 	sourceLineageTag: [dbo].[date]
+	dataCategory: Time
 
 	column date_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 62351264-9ba9-40c5-b53a-c65aedebab1d
 		sourceLineageTag: date_key
@@ -53,6 +55,34 @@ table date
 
 		annotation SummarizationSetBy = User
 
+	column year_quarter
+		dataType: string
+		lineageTag: d67d48da-73b2-59f9-ad70-e1fcebf9d97e
+		sourceLineageTag: year_quarter
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 59d747c4-cf4e-5bbf-915a-a46a878548bd
+		sourceLineageTag: fiscal_year
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: f5f3da9a-7ef3-5646-8c02-9ce5f4dc5bd1
+		sourceLineageTag: fiscal_quarter
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = User
+
 	column month_number
 		dataType: int64
 		formatString: 0
@@ -89,7 +119,6 @@ table date
 		sourceLineageTag: year_month
 		summarizeBy: none
 		sourceColumn: year_month
-		sortByColumn: month_start_date
 
 		annotation SummarizationSetBy = User
 
@@ -143,23 +172,51 @@ table date
 
 		annotation SummarizationSetBy = User
 
-	column month_start_date
-		dataType: dateTime
-		formatString: yyyy-MM-dd
-		lineageTag: 996c1783-1340-4f66-96dc-9a6b7e3e7190
-		sourceLineageTag: month_start_date
+	column is_business_day
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 03a5655d-7cf8-5bdf-9a3a-f34dbf481e93
+		sourceLineageTag: is_business_day
 		summarizeBy: none
-		sourceColumn: month_start_date
+		sourceColumn: is_business_day
 
 		annotation SummarizationSetBy = User
 
-	column month_end_date
-		dataType: dateTime
-		formatString: yyyy-MM-dd
-		lineageTag: 4c449644-11b6-49e3-837b-2b79c8036485
-		sourceLineageTag: month_end_date
+	column is_holiday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dbd6bd51-882e-5d48-9078-9205813c52cd
+		sourceLineageTag: is_holiday
 		summarizeBy: none
-		sourceColumn: month_end_date
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = User
+
+	column holiday_name
+		dataType: string
+		lineageTag: 4d834be9-f0f2-549d-ba0a-0dcdefcf737a
+		sourceLineageTag: holiday_name
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = User
+
+	column is_q4_peak
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fb402029-2698-5996-8aad-478424c7f729
+		sourceLineageTag: is_q4_peak
+		summarizeBy: none
+		sourceColumn: is_q4_peak
+
+		annotation SummarizationSetBy = User
+
+	column season
+		dataType: string
+		lineageTag: 05958bb1-c54d-5094-a08a-6d93bc40e5ee
+		sourceLineageTag: season
+		summarizeBy: none
+		sourceColumn: season
 
 		annotation SummarizationSetBy = User
 
@@ -170,5 +227,4 @@ table date
 			schemaName: dbo
 			expressionSource: 'DirectLake - SalesRecordsLakehouse'
 
-	annotation __PBI_TimeIntelligenceEnabled = 1
-
+	annotation __PBI_TimeIntelligenceEnabled = 0

@@ -3,11 +3,12 @@ table product
 	sourceLineageTag: [dbo].[product]
 
 	column product_key
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 3d7867a4-4821-447e-9242-98f0ae1b234f
 		sourceLineageTag: product_key
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: product_key
 
 		annotation SummarizationSetBy = Automatic
@@ -31,11 +32,12 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column product_sort_order
+		isHidden
 		dataType: int64
 		formatString: 0
 		lineageTag: 84021e3c-73c0-4568-8db7-1e9aa38bcfaf
 		sourceLineageTag: product_sort_order
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: product_sort_order
 
 		annotation SummarizationSetBy = Automatic
@@ -77,7 +79,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column base_unit_price_usd
-		dataType: string
+		dataType: double
+		formatString: #,0.00
 		lineageTag: 38a8aa8d-91d1-444d-b955-2e421717748d
 		sourceLineageTag: base_unit_price_usd
 		summarizeBy: none
@@ -86,7 +89,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column base_unit_cost_usd
-		dataType: string
+		dataType: double
+		formatString: #,0.00
 		lineageTag: 13708392-e583-40f7-a51a-f10bf5ea93e7
 		sourceLineageTag: base_unit_cost_usd
 		summarizeBy: none
@@ -95,7 +99,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column unit_weight_kg
-		dataType: string
+		dataType: double
+		formatString: 0.0000
 		lineageTag: 78bfcad9-3b79-4066-9cfa-2db300e301c6
 		sourceLineageTag: unit_weight_kg
 		summarizeBy: none
@@ -131,7 +136,7 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column is_perishable
-		dataType: string
+		dataType: boolean
 		lineageTag: cece490e-cd41-4e0f-983b-76bc5cf3d4ad
 		sourceLineageTag: is_perishable
 		summarizeBy: none
@@ -140,7 +145,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column shelf_life_days
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 3beebfa2-b6d1-43cc-b659-ef17100438f8
 		sourceLineageTag: shelf_life_days
 		summarizeBy: none
@@ -158,7 +164,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column reorder_point_units
-		dataType: string
+		dataType: int64
+		formatString: #,0
 		lineageTag: bb08ce40-35fe-4fbb-b20b-6442f2caacb4
 		sourceLineageTag: reorder_point_units
 		summarizeBy: none
@@ -167,7 +174,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column lead_time_days
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 2ddea30b-1020-4122-9f78-f6670d875ce7
 		sourceLineageTag: lead_time_days
 		summarizeBy: none
@@ -185,7 +193,7 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column is_active
-		dataType: string
+		dataType: boolean
 		lineageTag: c5a2bafa-2d0e-4dc0-9b81-ceec27bf2c6c
 		sourceLineageTag: is_active
 		summarizeBy: none
@@ -194,7 +202,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column launch_year
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: adf45f26-3947-4eee-928d-c116a28506a2
 		sourceLineageTag: launch_year
 		summarizeBy: none
@@ -203,7 +212,8 @@ table product
 		annotation SummarizationSetBy = Automatic
 
 	column sustainability_score
-		dataType: string
+		dataType: double
+		formatString: 0.00
 		lineageTag: c49c10df-9eaa-42c3-900d-c9418e499dea
 		sourceLineageTag: sustainability_score
 		summarizeBy: none
